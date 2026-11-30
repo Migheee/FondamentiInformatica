@@ -8174,7 +8174,136 @@ while true do x = x
     La lettera $\varphi$ indica che si tratta di una funzione parziale ricorsiva, mentre
     l'indice $x$ \`e l'aritmetizzazione della MdT che la calcola. L'indice $x$ \`e la
     \emph{sintassi}, cio\`e il codice del programma; $\varphi_x$ \`e la \emph{semantica},
-    cio\`e la funzione che il programma calcola. 
+    cio\`e la funzione che il programma calcola. Si noti che possono esistere diversi
+    programmi, aritmetizzati in $x_1, x_2, \dots, x_h$, che calcolano la stessa funzione:
+    \begin{equation*}
+        \varphi_{x_1} = \varphi_{x_2} = \dots = \varphi_{x_h},
+    \end{equation*}
+    ossia
+    \begin{equation*}
+        \forall n \in \mathbb{N}.\;
+        \varphi_{x_1}(n) = \varphi_{x_2}(n) = \dots = \varphi_{x_h}(n),
+    \end{equation*}
+    dove l'uguaglianza vale anche quando sono tutte indefinite.
+
+    \section{Macchina di Turing universale}
+    \label{sec:mdt-universale}
+    \begin{definition}[Macchina di Turing universale]
+        La \emph{macchina di Turing universale} $\mathcal{M}_u$, detta anche
+        \emph{interprete}, \`e una MdT che prende in input due numeri
+        $x_1, x_2 \in \mathbb{N}$, dove $x_1$ codifica una MdT $\mathcal{M}_{x_1}$, e ne
+        simula l'esecuzione sull'input $x_2$: decodifica $x_1$ con la fattorizzazione
+        (Sezione~\ref{sec:aritmetizzazione}), ottenendo il programma $P_{x_1}$, ed esegue
+        $P_{x_1}$ su $x_2$. Quindi
+        \begin{equation*}
+            \forall x_1, x_2 \in \mathbb{N}.\; \varphi_u(x_1, x_2) = \varphi_{x_1}(x_2).
+        \end{equation*}
+    \end{definition}
+
+    In particolare:
+    \begin{equation*}
+        \varphi_u(x_1, x_2) =
+        \begin{cases}
+            \varphi_{x_1}(x_2) & \text{se } \varphi_{x_1}(x_2)\downarrow, \text{ cio\`e se
+                $P_{x_1}$ termina su $x_2$}, \\
+            \uparrow & \text{altrimenti.}
+        \end{cases}
+    \end{equation*}
+    Negli appunti della lezione la stessa uguaglianza si scrive
+    $P_u(x_1, x_2) = P_{x_1}(x_2)$, indicando con il programma anche la funzione che
+    calcola.
+
+    I due numeri $x_1$ e $x_2$ sono i dati in input all'interprete, che si comporta cos\`i:
+\begin{codice}[Interprete]
+INTERPRETE(x1, x2)
+    P = fattorizza(x1)     // processo inverso all'aritmetizzazione
+    if ok(P) then P(x2)
+    else while true do x = x
+\end{codice}
+    \noindent La fattorizzazione di $x_1$ \`e il processo inverso
+    all'aritmetizzazione, e restituisce il codice $P$; $\mathit{ok}(P)$ controlla che
+    $P$ sia un programma lecito.
+
+    \section{Problemi insolubili}
+    \label{sec:problemi-insolubili}
+    \textsc{Problema della terminazione}. Si vorrebbe sapere se un programma termina:
+    dati un programma e un input qualsiasi, determinare se il programma termina su
+    quell'input. Formalmente, ci si chiede se esiste una funzione $g$ \emph{totale
+    ricorsiva}, cio\`e totale e calcolabile, tale che
+    \begin{equation*}
+        g(x) =
+        \begin{cases}
+            1 & \text{se } \varphi_x(x)\downarrow, \\
+            0 & \text{se } \varphi_x(x)\uparrow,
+        \end{cases}
+    \end{equation*}
+    cio\`e che restituisca $1$ se il programma $P_x$ termina sul proprio codice $x$, e
+    $0$ altrimenti. La risposta \`e no.
+
+    Come funzione matematica $g$ esiste ed \`e totale: per ogni $x$, $\varphi_x(x)$
+    converge oppure diverge, quindi $g(x)$ vale sempre $1$ oppure $0$. Quello che non
+    esiste \`e un algoritmo che la calcoli: $g$ \`e una funzione totale ma non
+    calcolabile. Si pu\`o scrivere come un \emph{if then else}:
+\begin{codice}[Programma per $g$]
+G(x)
+    if phi_x(x) termina then return 1
+    else return 0
+\end{codice}
+    \noindent ma \`e una definizione per casi, non un algoritmo. La guardia
+    ``$\varphi_x(x)$ termina'' non \`e un test eseguibile in tempo finito: l'unico modo
+    per controllarla \`e eseguire $P_x$ su $x$ e aspettare. Se $P_x$ termina, prima o poi
+    lo si scopre e si restituisce $1$; se non termina, si aspetta per sempre e non si
+    arriva mai all'\texttt{else}. 
+
+    \begin{theorem}[Indecidibilit\`a della terminazione]
+        \label{thm:terminazione}
+        Non esiste una funzione $g$ totale ricorsiva tale che, per ogni
+        $x \in \mathbb{N}$, $g(x) = 1$ se $\varphi_x(x)\downarrow$ e $g(x) = 0$ se
+        $\varphi_x(x)\uparrow$.
+    \end{theorem}
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:terminazione}]
+        Per assurdo, si suppone che il problema sia solubile, cio\`e che esista una tale
+        $g$ totale ricorsiva: $g$ \`e definita, cio\`e termina, su ogni input, ed \`e
+        calcolabile, quindi esiste un indice $i_0$ tale che $g = \varphi_{i_0}$. Si
+        definisce la funzione
+        \begin{equation*}
+            g'(x) =
+            \begin{cases}
+                \uparrow & \text{se } g(x) = 1, \\
+                0 & \text{se } g(x) = 0,
+            \end{cases}
+        \end{equation*}
+        calcolata dal programma seguente.
+        \needspace{8\baselineskip}
+\begin{codice}[Programma per $g'$]
+G1(x)
+    y = phi_i0(x)
+    if y == 1 then while true do x = x
+    else return 0
+\end{codice}
+        \noindent Poich\'e $g$ \`e totale, la chiamata $y = \varphi_{i_0}(x)$ termina
+        sempre, e il programma diverge solo quando entra nel \texttt{while true}. Quindi
+        $g'$ \`e calcolabile, ed esiste un indice $i_1$ tale che $g' = \varphi_{i_1}$.
+        Valutando $g'$ sul proprio indice si ottiene
+        \begin{equation*}
+            g'(i_1) = \varphi_{i_1}(i_1),
+        \end{equation*}
+        quindi ``$g'(i_1)$ termina'' e ``$\varphi_{i_1}(i_1)$ termina'' sono la stessa
+        affermazione. Si controllano i due casi.
+        \begin{itemize}
+            \item Se $\varphi_{i_1}(i_1)\downarrow$, allora
+                \begin{equation*}
+                    g'(i_1)\downarrow \implies g'(i_1) = 0 \implies g(i_1) = 0 \implies
+                    \varphi_{i_1}(i_1)\uparrow \quad \lightning
+                \end{equation*}
+            \item Se $\varphi_{i_1}(i_1)\uparrow$, allora
+                \begin{equation*}
+                    g'(i_1)\uparrow \implies g(i_1) = 1 \implies
+                    \varphi_{i_1}(i_1)\downarrow \quad \lightning
+                \end{equation*}
+        \end{itemize}
+    \end{proof}
 
     %TEORICA%
     \chapter{Esercizi}
@@ -10308,6 +10437,59 @@ while true do x = x
     In alternativa, poich\'e $\mathcal{L}_{i + 3} \subseteq \mathcal{L}_i$, l'unione si
     riduce a $\mathcal{L}_0 \cup \mathcal{L}_1 \cup \mathcal{L}_2$, un'unione finita di
     linguaggi regolari.
+
+    \section{Linguaggi non regolari}
+    \label{sec:es-non-reg}
+    Gli esercizi seguenti dimostrano che un linguaggio non \`e regolare con il pumping
+    lemma (Teorema~\ref{thm:pumping}), nella forma negata della
+    Sezione~\ref{sec:pumping}: per ogni $k$ si sceglie una stringa $z \in \mathcal{L}$ con
+    $|z| \geq k$, e si mostra che per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e
+    $|v| > 0$ esiste un $i$ con $uv^i w \notin \mathcal{L}$.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^n 1^m 0^{m + n} \mid m, n \geq 0\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Per riconoscere una stringa di $\mathcal{L}$ bisognerebbe
+    ricordare quanti $0$ e quanti $1$ sono stati letti all'inizio, per confrontarli con
+    gli $0$ finali: servirebbe una memoria illimitata, che un automa a stati finiti non
+    ha. \`E solo un'intuizione, e la dimostrazione si fa con il pumping lemma. Conviene
+    scrivere il linguaggio come
+    \begin{equation*}
+        \mathcal{L} = \{0^a 1^b 0^c \mid a, b \geq 0,\; c = a + b\}.
+    \end{equation*}
+
+    Sia $k \in \mathbb{N}$ qualsiasi, senza nessuna condizione, e si sceglie
+    \begin{equation*}
+        z = 0^k 1^k 0^{2k} \in \mathcal{L},
+    \end{equation*}
+    che sta in $\mathcal{L}$ perch\'e $2k = k + k$, e ha lunghezza $4k \geq k$. Sia
+    $z = uvw$ una suddivisione qualsiasi con $|uv| \leq k$ e $|v| > 0$. Poich\'e
+    $|uv| \leq k$, $u$ e $v$ stanno dentro il primo blocco $0^k$:
+    \begin{equation*}
+        u = 0^p, \qquad v = 0^q \text{ con } q = |v| \geq 1, \qquad
+        w = 0^{k - p - q} 1^k 0^{2k}.
+    \end{equation*}
+    Pompando $v$ si ottiene
+    \begin{equation*}
+        z_i = uv^i w = 0^{k + (i - 1)|v|} 1^k 0^{2k},
+    \end{equation*}
+    e con $i = 2$
+    \begin{equation*}
+        z_2 = 0^{k + |v|} 1^k 0^{2k}.
+    \end{equation*}
+    Perch\'e $z_2 \in \mathcal{L}$ dovrebbe valere $c = a + b$, cio\`e
+    \begin{equation*}
+        (k + |v|) + k = 2k \iff |v| = 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$. Quindi $z_2 \notin \mathcal{L}$. L'argomento usa solo
+    $|uv| \leq k$ e $|v| > 0$, quindi vale per ogni suddivisione $z = uvw$ che rispetta
+    queste condizioni: $\mathcal{L}$ non soddisfa il pumping lemma, e quindi non \`e
+    regolare. Anche $i = 0$ avrebbe funzionato: $z_0 = 0^{k - |v|} 1^k 0^{2k}$ d\`a
+    $(k - |v|) + k = 2k - |v| \neq 2k$.
 
     \section{Linguaggi CF e automi a pila}
     Gli esercizi seguenti riguardano i linguaggi CF: si costruiscono automi a pila che li
