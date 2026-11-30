@@ -8224,6 +8224,192 @@ INTERPRETE(x1, x2)
     all'aritmetizzazione, e restituisce il codice $P$; $\mathit{ok}(P)$ controlla che
     $P$ sia un programma lecito.
 
+    \section{Teorema SMN}
+    \label{sec:smn}
+    Il teorema SMN garantisce l'esistenza di una funzione $\text{\textsc{Spec}}$, che permette
+    di eseguire parzialmente un programma quando si conoscono i valori di alcuni suoi
+    parametri di input.
+
+    \begin{esempio}
+        Se si considera la funzione $\lambda xy.{+}(x, y)$ e si suppone che $x = 5$,
+        essa pu\`o essere specializzata come $\lambda y.{+}(5, y)$.
+
+        In quest'altro caso, invece, la specializzazione per $x = 5$ \`e rilevante
+        perch\'e elimina un intero ramo:
+        \begin{alignat*}{2}
+            &\lambda xy.f(x, y) & \qquad & f\colon \dots\ \textbf{if } x > 0
+                \textbf{ then } \dots \textbf{ else } \dots \\
+            &\lambda y.f(5, y) & & f\colon \dots\ \textbf{then } \dots
+        \end{alignat*}
+        Con $x = 5$ la guardia $x > 0$ \`e sempre vera, quindi resta solo il ramo
+        \textbf{then}.
+    \end{esempio}
+
+    \begin{theorem}[Teorema SMN]
+        \label{thm:smn}
+        Per ogni $n, m \in \mathbb{N}$ con $n, m \geq 1$ esiste una funzione totale
+        ricorsiva $\text{\textsc{Spec}}^n_m$ con $m + 1$ input tale che, per ogni $x$ e
+        $y_1, \dots, y_m$,
+        \begin{equation*}
+            \lambda z_1 \dots z_n.\, \varphi_x(\underbrace{y_1, \dots, y_m}_{\text{noti}},
+                z_1, \dots, z_n)
+            = \lambda z_1 \dots z_n.\,
+                \varphi_{\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)}(z_1, \dots, z_n).
+        \end{equation*}
+    \end{theorem}
+
+    La funzione $\varphi_x$ ha $m + n$ input e viene specializzata su
+    $y_1, \dots, y_m$. Il teorema dice che il programma specializzato, cio\`e quello in
+    cui l'input noto \`e integrato nel codice, ha a sua volta un codice,
+    $\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)$, che dipende in modo ricorsivo dal programma
+    originale $x$ e dall'input specializzato $y_1, \dots,
+    y_m$. Conta per\`o che $\text{\textsc{Spec}}$ sia anche calcolabile, cio\`e totale
+    ricorsiva. Si parte dalla MdT originale $x$, non specializzata, e la si passa allo
+    \emph{specializzatore} insieme alla sequenza dei parametri da specializzare
+    $y_1, \dots, y_m$; lo specializzatore scrive la MdT specializzata, cio\`e ne
+    restituisce il codice $\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)$
+    (Figura~\ref{fig:smn}). Lo specializzatore \`e una MdT che calcola
+    $\text{\textsc{Spec}}$, quindi $\text{\textsc{Spec}}$ \`e Turing calcolabile e, per il
+    Teorema~\ref{thm:parziali-mdt}, parziale ricorsiva. Inoltre lo specializzatore
+    termina su ogni input, perch\'e scrive il codice senza eseguire $P_x$:
+    $\text{\textsc{Spec}}$ \`e quindi totale, e dunque totale ricorsiva.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+            blocco/.style={draw, thick, rounded corners=4pt, align=center,
+                inner sep=6pt, minimum height=1.1cm},
+            freccia/.style={->, >={Stealth}, thick}
+        ]
+            \node[blocco] (orig) at (0, 1) {MdT originale $x$ \\ {\small $m + n$ input}};
+            \node (par) at (0, -1) {$y_1, \dots, y_m$};
+            \node[blocco] (spec) at (4, 0) {specializzatore \\
+                {\small calcola $\text{\textsc{Spec}}$}};
+            \node[blocco] (spz) at (8.6, 0) {MdT specializzata \\
+                $\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)$ \\ {\small $n$ input}};
+            \node (z) at (8.6, 2) {$z_1, \dots, z_n$};
+            \node[align=center] (out) at (8.6, -2.3)
+                {$\varphi_x(y_1, \dots, y_m, z_1, \dots, z_n)$ \\
+                $\equiv \varphi_{\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)}(z_1, \dots,
+                z_n)$};
+            \draw[freccia] (orig) -- (spec);
+            \draw[freccia] (par) -- (spec);
+            \draw[freccia] (spec) -- node[above, font=\small] {scrive} (spz);
+            \draw[freccia] (z) -- (spz);
+            \draw[freccia] (spz) -- (out);
+        \end{tikzpicture}
+        \caption{Il teorema SMN: lo specializzatore riceve la MdT originale e i parametri
+            da specializzare e scrive la MdT specializzata, che sugli input rimanenti
+            calcola la funzione originale con i parametri fissati.}
+        \label{fig:smn}
+    \end{figure}
+
+    Lo specializzatore scrive la MdT, cio\`e il codice $\text{\textsc{Spec}}(x, y_1, \dots,
+    y_m)$; solo dopo, leggendo quel codice come funzione, si ottiene
+    $\varphi_{\text{\textsc{Spec}}(x, y_1, \dots, y_m)}$, che per il teorema \`e proprio la
+    funzione specializzata.
+
+    \section{Prima proiezione di Futamura}
+    \label{sec:futamura}
+    \begin{definition}[Prima proiezione di Futamura]
+        La \emph{prima proiezione di Futamura} permette di definire un compilatore
+        utilizzando uno specializzatore e un interprete.
+    \end{definition}
+
+    Dato un programma $\text{\textsc{Source}} \in L$, dove $L$ \`e un linguaggio
+    Turing-completo, esiste un altro programma $\text{\textsc{Comp}}$ che, applicato a
+    $\text{\textsc{Source}}$, restituisce un programma $\text{\textsc{Target}}$ equivalente a
+    $\text{\textsc{Source}}$:
+    \begin{equation*}
+        \varphi_{\text{\textsc{Source}}} = \varphi_{\text{\textsc{Target}}} \iff
+        \forall x \in \mathbb{N}.\; \varphi_{\text{\textsc{Source}}}(x) =
+        \varphi_{\text{\textsc{Target}}}(x).
+    \end{equation*}
+    L'interprete $\text{\textsc{Int}}$ \`e la macchina universale della
+    Sezione~\ref{sec:mdt-universale}: eseguito su $\text{\textsc{Source}}$ e $x$, calcola
+    $\varphi_{\text{\textsc{Source}}}(x)$. Applicando il teorema SMN con $m = n = 1$, cio\`e
+    fissando il primo input di $\text{\textsc{Int}}$ al valore $\text{\textsc{Source}}$, si
+    ottiene
+    \begin{equation*}
+        \varphi_{\text{\textsc{Source}}}(x) = \varphi_{\text{\textsc{Int}}}(\text{\textsc{Source}}, x)
+        = \varphi_{\text{\textsc{Spec}}(\text{\textsc{Int}}, \text{\textsc{Source}})}(x).
+    \end{equation*}
+    L'esistenza dello specializzatore e dell'interprete \`e garantita dal fatto che $L$,
+    per ipotesi, \`e Turing-completo. Si pu\`o dunque costruire la seguente equivalenza:
+    \begin{equation*}
+        \text{\textsc{Target}} \overset{\text{def}}{=} \text{\textsc{Spec}}(\text{\textsc{Int}},
+        \text{\textsc{Source}}).
+    \end{equation*}
+    Il programma $\text{\textsc{Target}}$ \`e scritto nel linguaggio in cui \`e scritto
+    $\text{\textsc{Int}}$, che pu\`o non essere $L$. Il compilatore \`e quindi
+    $\text{\textsc{Comp}} = \lambda s.\, \text{\textsc{Spec}}(\text{\textsc{Int}}, s)$:
+    specializza l'interprete sul programma sorgente.
+
+    \begin{esempio}
+        Sia $\text{\textsc{Source}}$ un programma per il fattoriale, scritto nel linguaggio $L$:
+\begin{codice}[Source: fattoriale]
+1  r = 1
+2  if x == 0 goto 6
+3  r = r * x
+4  x = x - 1
+5  goto 2
+6  return r
+\end{codice}
+        \noindent La sua aritmetizzazione \`e un numero $s$, e la sua semantica \`e
+        $\varphi_{\text{\textsc{Source}}}(x) = x!$; per esempio
+        $\varphi_{\text{\textsc{Source}}}(3) = 6$.
+
+        \textsc{Esecuzione con l'interprete}. $\text{\textsc{Int}}$ \`e scritto in
+        linguaggio macchina e riceve $s$ e $x$. Prima decodifica $s$, cio\`e lo
+        fattorizza, riottenendo le istruzioni da 1 a 6; poi, in un ciclo, legge
+        l'istruzione corrente, capisce che istruzione \`e (un'assegnazione, un
+        \texttt{if}, una moltiplicazione, un \texttt{goto}) e la esegue. Con $x = 3$
+        restituisce $6$: il primo uguale,
+        $\varphi_{\text{\textsc{Source}}}(x) = \varphi_{\text{\textsc{Int}}}(s, x)$, \`e la
+        definizione della macchina universale. A ogni esecuzione, per\`o, e per ogni
+        istruzione eseguita, l'interprete rif\`a la decodifica e i controlli per capire
+        che istruzione ha davanti.
+
+        \textsc{Specializzazione}. Con $s$ fissato, lo specializzatore conosce tutto il
+        programma: fa la fattorizzazione una volta sola e, sapendo in ogni punto quale
+        istruzione arriva, elimina i controlli sul tipo di istruzione, come il ramo
+        \textbf{else} nell'esempio del teorema SMN. Resta solo il lavoro vero, in
+        linguaggio macchina:
+\begin{codice}[Target: fattoriale compilato]
+r = 1
+while x != 0 {
+    r = r * x
+    x = x - 1
+}
+return r
+\end{codice}
+        \noindent Questo programma, che riceve solo $x$, \`e
+        $\text{\textsc{Target}} = \text{\textsc{Spec}}(\text{\textsc{Int}}, s)$. Il secondo
+        uguale,
+        $\varphi_{\text{\textsc{Int}}}(s, x) = \varphi_{\text{\textsc{Spec}}(\text{\textsc{Int}},
+        s)}(x)$, \`e il teorema SMN con $m = n = 1$. Eseguito con $x = 3$, restituisce
+        $6$ senza interprete e senza decodifica.
+        \begin{center}
+            \begin{tabular}{llll}
+                \toprule
+                & \textsc{Si esegue} & \textsc{Input} & \textsc{Lavoro} \\
+                \midrule
+                $\varphi_{\text{\textsc{Source}}}(3)$ & il significato & $3$ & $3! = 6$ \\
+                $\varphi_{\text{\textsc{Int}}}(s, 3)$ & l'interprete & $s$ e $3$ &
+                    decodifica, controlli, calcolo \\
+                $\varphi_{\text{\textsc{Target}}}(3)$ & il compilato & $3$ & solo il calcolo \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+        Il compilatore $\text{\textsc{Comp}} = \lambda s.\, \text{\textsc{Spec}}(\text{\textsc{Int}},
+        s)$, applicato al codice del fattoriale, restituisce proprio questo
+        $\text{\textsc{Target}}$. Uno specializzatore ingenuo produrrebbe invece un
+        $\text{\textsc{Target}}$ che contiene $s$ e l'interprete intero, e all'avvio esegue
+        $\text{\textsc{Int}}$ su $s$ e $x$: l'uguaglianza
+        $\varphi_{\text{\textsc{Target}}} = \varphi_{\text{\textsc{Source}}}$ vale comunque, ma la
+        decodifica resta, e il programma non \`e pi\`u veloce.
+    \end{esempio}
+
     \section{Problemi insolubili}
     \label{sec:problemi-insolubili}
     \textsc{Problema della terminazione}. Si vorrebbe sapere se un programma termina:
@@ -8244,6 +8430,7 @@ INTERPRETE(x1, x2)
     converge oppure diverge, quindi $g(x)$ vale sempre $1$ oppure $0$. Quello che non
     esiste \`e un algoritmo che la calcoli: $g$ \`e una funzione totale ma non
     calcolabile. Si pu\`o scrivere come un \emph{if then else}:
+    \needspace{11\baselineskip}
 \begin{codice}[Programma per $g$]
 G(x)
     if phi_x(x) termina then return 1
@@ -8268,7 +8455,7 @@ G(x)
         calcolabile, quindi esiste un indice $i_0$ tale che $g = \varphi_{i_0}$. Si
         definisce la funzione
         \begin{equation*}
-            g'(x) =
+            \tilde{g}(x) =
             \begin{cases}
                 \uparrow & \text{se } g(x) = 1, \\
                 0 & \text{se } g(x) = 0,
@@ -8276,34 +8463,91 @@ G(x)
         \end{equation*}
         calcolata dal programma seguente.
         \needspace{8\baselineskip}
-\begin{codice}[Programma per $g'$]
-G1(x)
+\begin{codice}[Programma per $\tilde{g}$]
+GTILDE(x)
     y = phi_i0(x)
     if y == 1 then while true do x = x
     else return 0
 \end{codice}
         \noindent Poich\'e $g$ \`e totale, la chiamata $y = \varphi_{i_0}(x)$ termina
         sempre, e il programma diverge solo quando entra nel \texttt{while true}. Quindi
-        $g'$ \`e calcolabile, ed esiste un indice $i_1$ tale che $g' = \varphi_{i_1}$.
-        Valutando $g'$ sul proprio indice si ottiene
+        $\tilde{g}$ \`e calcolabile, ed esiste un indice $i_1$ tale che $\tilde{g} = \varphi_{i_1}$.
+        Valutando $\tilde{g}$ sul proprio indice si ottiene
         \begin{equation*}
-            g'(i_1) = \varphi_{i_1}(i_1),
+            \tilde{g}(i_1) = \varphi_{i_1}(i_1),
         \end{equation*}
-        quindi ``$g'(i_1)$ termina'' e ``$\varphi_{i_1}(i_1)$ termina'' sono la stessa
+        quindi ``$\tilde{g}(i_1)$ termina'' e ``$\varphi_{i_1}(i_1)$ termina'' sono la stessa
         affermazione. Si controllano i due casi.
         \begin{itemize}
             \item Se $\varphi_{i_1}(i_1)\downarrow$, allora
                 \begin{equation*}
-                    g'(i_1)\downarrow \implies g'(i_1) = 0 \implies g(i_1) = 0 \implies
+                    \tilde{g}(i_1)\downarrow \implies \tilde{g}(i_1) = 0 \implies g(i_1) = 0 \implies
                     \varphi_{i_1}(i_1)\uparrow \quad \lightning
                 \end{equation*}
             \item Se $\varphi_{i_1}(i_1)\uparrow$, allora
                 \begin{equation*}
-                    g'(i_1)\uparrow \implies g(i_1) = 1 \implies
+                    \tilde{g}(i_1)\uparrow \implies g(i_1) = 1 \implies
                     \varphi_{i_1}(i_1)\downarrow \quad \lightning
                 \end{equation*}
         \end{itemize}
     \end{proof}
+
+    Il teorema riguarda un programma eseguito sul proprio codice, ma lo stesso vale per
+    un input qualsiasi: non esiste una funzione $f \colon \mathbb{N} \times \mathbb{N}
+    \to \mathbb{N}$ totale ricorsiva tale che
+    \begin{equation*}
+        \forall x, y \in \mathbb{N}.\;
+        f(x, y) =
+        \begin{cases}
+            1 & \text{se } \varphi_x(y)\downarrow, \\
+            0 & \text{se } \varphi_x(y)\uparrow.
+        \end{cases}
+    \end{equation*}
+    Se esistesse, $g(x) = f(x, x)$ sarebbe totale ricorsiva, contro il
+    Teorema~\ref{thm:terminazione}. Qui basterebbe un solo test, eseguire $P_x$ su $y$, ma
+    quel test pu\`o divergere.
+
+    \medskip
+    \textsc{Totalit\`a}. Si vorrebbe determinare se una funzione \`e totale, cio\`e se
+    $\forall y.\; \varphi_x(y)\downarrow$, con
+    \begin{equation*}
+        h(x) =
+        \begin{cases}
+            1 & \text{se } \forall y.\; \varphi_x(y)\downarrow, \\
+            0 & \text{se } \exists y.\; \varphi_x(y)\uparrow.
+        \end{cases}
+    \end{equation*}
+    I problemi sono due: bisognerebbe testare il programma su ogni input, che sono
+    infiniti, oppure trovare un input su cui non termina, ma ogni test pu\`o divergere.
+    Entrambi richiedono un tempo di esecuzione infinito, e $h$ non \`e calcolabile.
+
+    \medskip
+    \textsc{Uguaglianza di funzioni}. Si vorrebbe determinare se due funzioni sono
+    uguali. Per due funzioni totali $f, g \colon \mathbb{N} \to \mathbb{N}$
+    \begin{equation*}
+        f = g \iff \forall x \in \mathbb{N}.\; f(x) = g(x),
+    \end{equation*}
+    mentre per due funzioni parziali $\varphi_1, \varphi_2 \colon \mathbb{N} \to
+    \mathbb{N}$ si ha $\varphi_1 = \varphi_2$ se e solo se, per ogni $x \in \mathbb{N}$,
+    $\varphi_1(x) = \varphi_2(x)$ quando sono entrambe definite, e
+    $\varphi_1(x)\uparrow \iff \varphi_2(x)\uparrow$. Anche questo problema non \`e
+    calcolabile: i test sono infiniti, uno per ogni $x$, e ogni test pu\`o divergere.
+
+    \medskip
+    \textsc{Esistenza di un input su cui termina}. Si vorrebbe determinare se una
+    funzione $\psi \colon \mathbb{N} \to \mathbb{N}$ termina su almeno un input, cio\`e
+    se $\exists y.\; \psi(y)\downarrow$. Non esiste una funzione totale ricorsiva
+    \begin{equation*}
+        f(x) =
+        \begin{cases}
+            1 & \text{se } \exists y.\; \varphi_x(y)\downarrow, \\
+            0 & \text{se } \forall y.\; \varphi_x(y)\uparrow.
+        \end{cases}
+    \end{equation*}
+    Al primo caso si pu\`o rispondere: se un input su cui $P_x$ termina esiste, prima o
+    poi lo si trova, eseguendo il programma su tutti gli input in parallelo, un passo
+    alla volta. Al secondo no, perch\'e non si arriva mai al momento in cui si pu\`o dire
+    che nessun input terminer\`a.
 
     %TEORICA%
     \chapter{Esercizi}
