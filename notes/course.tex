@@ -8224,6 +8224,33 @@ INTERPRETE(x1, x2)
     all'aritmetizzazione, e restituisce il codice $P$; $\mathit{ok}(P)$ controlla che
     $P$ sia un programma lecito.
 
+    Nello pseudocodice, $P(x_2)$ non pu\`o essere una chiamata. Banalmente, $P$ potrebbe
+    non esistere ancora quando la macchina universale \`e stata creata: la macchina si
+    costruisce una volta sola, con un codice fisso e finito, e deve funzionare anche
+    con i programmi scritti dopo di lei. Non pu\`o quindi contenere $P$, che per lei \`e
+    solo un dato sul nastro. Si procede allora nel modo pi\`u meccanico possibile:
+    \emph{simulare} $P$. Dato il suo numero di G\"odel $x_1$, lo si fattorizza ottenendo
+    le quintuple $E_1, \dots, E_{|P|}$ di $P$ (Sezione~\ref{sec:aritmetizzazione}),
+    e poi ci si comporta meccanicamente come $P$:
+    \begin{enumerate}
+        \item si guardano lo stato corrente $q$ e il simbolo letto $s$ della macchina
+            simulata;
+        \item si cerca la quintupla che comincia con $\langle q, s \rangle$;
+        \item la si applica: si scrive $s'$, ci si sposta nella direzione $m'$ e si passa
+            allo stato $q'$;
+        \item si ripete, finch\'e non c'\`e nessuna quintupla per la coppia
+            $\langle q, s \rangle$.
+    \end{enumerate}
+    La macchina universale conosce soltanto il significato dei pochi tipi di operazione,
+    cio\`e scrivere un simbolo, spostarsi e cambiare stato, mentre il programma specifico
+    viene dalle quintuple. Non sa che cosa sta calcolando: segue meccanicamente le
+    quintuple, e se $P$ calcola il fattoriale, il fattoriale viene fuori come risultato.
+    La funzione $\varphi_{x_1}$ non \`e memorizzata da nessuna parte. Per questo
+    l'uguaglianza tra $P$ e la macchina universale si ha solo a livello della semantica:
+    come programmi sono diversi, ma $\varphi_u(x_1, x_2) = \varphi_{x_1}(x_2)$, perch\'e
+    eseguire la descrizione algoritmica della funzione, ottenuta con l'aritmetizzazione,
+    d\`a lo stesso risultato che eseguire $P$.
+
     \section{Teorema SMN}
     \label{sec:smn}
     Il teorema SMN garantisce l'esistenza di una funzione $\text{\textsc{Spec}}$, che permette
