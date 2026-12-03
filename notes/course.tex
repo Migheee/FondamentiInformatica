@@ -8639,7 +8639,17 @@ GTILDE(x)
             0 & \text{se } \varphi_x(y)\uparrow.
         \end{cases}
     \end{equation*}
-    Se esistesse, $g(x) = f(x, x)$ sarebbe totale ricorsiva, contro il
+    Se $f$ esistesse, si potrebbe costruire il programma seguente, che calcola $g(x)$
+    usando $f$ con $y = x$:
+    \needspace{8\baselineskip}
+\begin{codice}[Programma per $g$ a partire da $f$]
+G(x)
+    if f(x, x) == 1 then return 1
+    else return 0
+\end{codice}
+    \noindent Per ipotesi $f$ \`e totale ricorsiva, quindi la chiamata $f(x, x)$ termina
+    sempre: la guardia si controlla in tempo finito, e il programma \`e un vero
+    algoritmo. Allora $g$ sarebbe totale ricorsiva, contro il
     Teorema~\ref{thm:terminazione}. Qui basterebbe un solo test, eseguire $P_x$ su $y$, ma
     quel test pu\`o divergere.
 
@@ -8656,6 +8666,59 @@ GTILDE(x)
     I problemi sono due: bisognerebbe testare il programma su ogni input, che sono
     infiniti, oppure trovare un input su cui non termina, ma ogni test pu\`o divergere.
     Entrambi richiedono un tempo di esecuzione infinito, e $h$ non \`e calcolabile.
+
+    \begin{theorem}[Indecidibilit\`a della totalit\`a]
+        \label{thm:totalita}
+        Non esiste una funzione $h$ totale ricorsiva tale che, per ogni
+        $x \in \mathbb{N}$, $h(x) = 1$ se $\varphi_x$ \`e totale e $h(x) = 0$ altrimenti.
+    \end{theorem}
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:totalita}]
+        Per assurdo, si suppone che $h$ esista, e si costruisce la funzione $h'$ tale che
+        $h'(n)$ \`e l'indice dell'$n$-esima funzione totale:
+        \begin{align*}
+            h'(0) &= \mu y.\; h(y) = 1, \\
+            h'(x + 1) &= \mu y.\; \bigl(y > h'(x) \land h(y) = 1\bigr).
+        \end{align*}
+        $h'(0)$ \`e il pi\`u piccolo indice $y$ con $h(y) = 1$, cio\`e con $\varphi_y$
+        totale, e $h'(x + 1)$ prende la funzione totale successiva. Quindi
+        $h'(0) < h'(1) < h'(2) < \dots$ sono, in ordine, tutti gli indici di funzioni
+        totali. La definizione ha la forma della ricorsione primitiva, con un caso base e
+        un passo, ma usa la minimizzazione, quindi $h'$ non \`e primitiva
+        ricorsiva.\footnote{Negli appunti della lezione accanto alla definizione di $h'$
+        compare ``primitiva ricorsiva'': va letto come ``definita con lo schema della
+        ricorsione primitiva'', perch\'e la $\mu$ non fa parte degli schemi primitivi
+        ricorsivi.} \`E per\`o totale ricorsiva: i test $h(y) = 1$ terminano perch\'e
+        $h$ \`e totale ricorsiva, e un $y$ adatto esiste sempre, perch\'e le funzioni
+        totali hanno infiniti indici.
+
+        Si costruisce poi
+        \begin{equation*}
+            f = \lambda x.\, \varphi_{h'(x)}(x) + 1.
+        \end{equation*}
+        Il valore $h'(x)$ \`e scelto dalla $\mu$ solo tra gli $y$ con $h(y) = 1$, quindi
+        $h(h'(x)) = 1$: per definizione di $h$, $\varphi_{h'(x)}$ \`e totale. Allora $f$
+        \`e totale. \`E anche calcolabile, perch\'e
+        \begin{equation*}
+            f(x) = S(\varphi_u(h'(x), x))
+        \end{equation*}
+        \`e la composizione di $h'$, della macchina universale e del successore. La
+        macchina universale da sola \`e solo parziale ricorsiva, ma qui riceve sempre il
+        codice $h'(x)$ di una MdT che calcola una funzione totale, quindi termina. Per il
+        Teorema~\ref{thm:parziali-mdt} esiste una MdT che calcola $f$, cio\`e
+        $\exists z_0.\; f = \varphi_{z_0}$. Poich\'e $f$ \`e totale, $h(z_0) = 1$, e $z_0$
+        compare nell'elenco di $h'$: $\exists y_0.\; h'(y_0) = z_0$. Allora
+        \begin{equation*}
+            f(y_0) = \varphi_{h'(y_0)}(y_0) + 1 = \varphi_{z_0}(y_0) + 1 = f(y_0) + 1
+            \quad \lightning
+        \end{equation*}
+        perch\'e $f(y_0)$ \`e un numero, essendo $f$ totale, e nessun numero \`e uguale a
+        s\'e stesso pi\`u $1$. Se $f$ non fosse totale, l'uguaglianza direbbe solo
+        $\uparrow = \uparrow$, senza contraddizione: per questo $h'$ sceglie solo indici
+        di funzioni totali.
+    \end{proof}
+    Tutto questo vale solo dentro l'ipotesi assurda: senza $h$ non si potrebbe calcolare
+    $h'$, e quindi nemmeno $f$.
 
     \medskip
     \textsc{Uguaglianza di funzioni}. Si vorrebbe determinare se due funzioni sono
@@ -8727,6 +8790,167 @@ GTILDE(x)
     Questa funzione \`e calcolabile: con la macchina universale si esegue $P_x$ su $y$ e,
     se termina, si restituisce $1$. Si ottiene cos\`i una MdT che calcola $f$, quindi $f$
     \`e Turing calcolabile e, per il Teorema~\ref{thm:parziali-mdt}, parziale ricorsiva.
+
+    \medskip
+    \textsc{Cosa non \`e risolvibile con una MdT?} Per rispondere si usa la notazione
+    gi\`a vista: $\varphi_x$ rappresenta la funzione calcolata dalla MdT $x$, dove $x$
+    rappresenta il programma, cio\`e la sintassi della MdT. Data una MdT $\mathcal{M}$ si
+    scrive anche $\varphi_\mathcal{M}$, dove $\mathcal{M}$ a pedice rappresenta il codice
+    della MdT $\mathcal{M}$.
+
+    \medskip
+    \textsc{Linguaggi di Turing}. I linguaggi che corrispondono al calcolabile sono i
+    \emph{linguaggi a struttura di frase}, detti anche \emph{di Turing}. Un linguaggio
+    $L \subseteq \Sigma^*$ \`e di Turing se esiste una MdT $\mathcal{M}$ tale che
+    \begin{equation*}
+        L = \{x \in \Sigma^* \mid \varphi_\mathcal{M}(x)\downarrow\},
+    \end{equation*}
+    cio\`e se $L$ \`e l'insieme delle stringhe su cui $\mathcal{M}$
+    termina. \`E la stessa idea della funzione parziale $f$ vista sopra:
+    $\mathcal{M}$ risponde, terminando, solo sulle stringhe di $L$.
+
+    \medskip
+    \textsc{Dai linguaggi agli insiemi di numeri}. Per semplificare il ragionamento si
+    astrae: dai linguaggi si passa a insiemi di numeri naturali, e dalle MdT a funzioni
+    su $\mathbb{N}$ che descrivono il processo di riconoscimento degli elementi che
+    stanno nell'insieme. Il nome dei simboli non conta: $\{a^n b^n \mid n \in
+    \mathbb{N}\}$, che \`e CF, \`e lo stesso linguaggio di $\{0^n 1^n \mid n \in
+    \mathbb{N}\}$ a meno del nome dei simboli, e conta solo quanti simboli ci sono in
+    ogni blocco. Si tiene quindi solo la tupla degli esponenti:
+    \begin{gather*}
+        \{a^n b^n \mid n \in \mathbb{N}\} \;\rightsquigarrow\;
+            \{\langle n, m \rangle \mid n = m \geq 0\}, \\
+        \{a^n b^n c^n \mid n \in \mathbb{N}\} \;\rightsquigarrow\;
+            \{\langle x_1, x_2, x_3 \rangle \mid x_1 = x_2 = x_3 \geq 0\},
+    \end{gather*}
+    dove il secondo linguaggio non \`e CF.
+
+    \begin{esempio}
+        Sia $L = \{a^{2n} \mid n \in \mathbb{N}\}$, le stringhe di $a$ di lunghezza pari,
+        riconosciuto da un DFA con due stati: $q_0$, finale, per un numero pari di $a$, e
+        $q_1$ per un numero dispari, con ogni $a$ che fa passare dall'uno all'altro.
+        Trasformato in MdT, il DFA legge tutto l'input e alla fine, se si trova in $q_0$,
+        termina; se si trova in $q_1$, che non \`e finale, entra in
+        \mbox{\texttt{while true do x = x}} e non termina. Quindi
+        $L = \{x \mid \varphi_\mathcal{M}(x)\downarrow\}$: riconoscere diventa terminare.
+        Per un linguaggio regolare si potrebbe anche terminare rispondendo $0$, perch\'e il
+        DFA si ferma sempre; il \texttt{while true} mostra che basta la versione in cui si
+        risponde solo s\`i.
+
+        Nella stringa $a^{2n}$ conta solo quante $a$ ci sono, quindi si astrae
+        \begin{equation*}
+            \{a^{2n} \mid n \in \mathbb{N}\} \;\rightsquigarrow\;
+            \{x \in \mathbb{N} \mid x \text{ pari}\},
+        \end{equation*}
+        e la MdT diventa una funzione su $\mathbb{N}$ che termina esattamente sui numeri
+        pari. Con pi\`u blocchi si usa la tupla degli esponenti: per esempio
+        $\{a^n b^m \mid n \text{ pari}, m \text{ dispari}\} \rightsquigarrow
+        \{\langle n, m \rangle \mid n \text{ pari}, m \text{ dispari}\}$.
+    \end{esempio}
+
+    Tenere solo gli esponenti basta quando le stringhe hanno una struttura a blocchi
+    fissata, come $a^n b^m$. Per un linguaggio qualsiasi, per esempio le stringhe binarie
+    che contengono $101$, conta anche l'ordine dei simboli, e si codifica l'intera stringa
+    con un numero, per esempio con il suo valore $x^\#$ o con un numero di G\"odel come per
+    le MdT. L'idea resta la stessa: il linguaggio diventa un insieme di numeri naturali.
+
+    \begin{definition}[Dominio]
+        Sia $\varphi \colon \mathbb{N} \to \mathbb{N}$ parziale ricorsiva. Il
+        \emph{dominio} di $\varphi$ \`e
+        \begin{equation*}
+            \operatorname{dom} \varphi = \{x \in \mathbb{N} \mid \varphi(x)\downarrow\},
+        \end{equation*}
+        cio\`e l'insieme degli input su cui l'esecuzione di $\varphi$ d\`a un risultato.
+    \end{definition}
+
+    Un linguaggio di Turing \`e $L = \{x \mid \varphi_\mathcal{M}(x)\downarrow\} =
+    \operatorname{dom} \varphi_\mathcal{M}$, quindi i linguaggi di Turing sono
+    esattamente i domini delle MdT:
+    \begin{equation*}
+        \text{linguaggi di Turing} = \text{domini di MdT}.
+    \end{equation*}
+
+    \needspace{6\baselineskip}
+    Quando si considera $\varphi_x$, la funzione calcolata dalla MdT di indice $x$, si
+    pone
+    \begin{equation*}
+        W_x \overset{\text{def}}{=} \operatorname{dom} \varphi_x
+            = \{y \in \mathbb{N} \mid \varphi_x(y)\downarrow\}:
+    \end{equation*}
+    \`e una notazione che rappresenta sempre il dominio della funzione $\varphi_x$, cio\`e
+    l'insieme degli input su cui la MdT di indice $x$ termina. Per esempio, se $x$ \`e
+    il codice del successore, $W_x = \mathbb{N}$; se \`e il codice di
+    \texttt{while true}, $W_x = \emptyset$; se \`e il codice della macchina per la
+    radice quadrata esatta, $W_x = \{0, 1, 4, 9, \dots\}$; se \`e il codice della
+    macchina per $\{a^{2n}\}$ dell'esempio precedente, $W_x$ \`e l'insieme dei numeri
+    pari. Poich\'e i linguaggi di Turing sono i domini delle MdT,
+    \begin{equation*}
+        L \text{ \`e un linguaggio di Turing} \iff L = W_x \text{ per qualche } x,
+    \end{equation*}
+    e la lista $W_0, W_1, W_2, \dots$ contiene tutti i linguaggi di Turing, come
+    $\varphi_0, \varphi_1, \varphi_2, \dots$ contiene tutte le funzioni calcolabili.
+    $W_x$ dipende solo dalla funzione $\varphi_x$: programmi diversi che calcolano la
+    stessa funzione hanno lo stesso $W$.
+
+    La Figura~\ref{fig:non-risolvibili} mette insieme le classi di linguaggi viste nel
+    corso e i problemi che una MdT non pu\`o risolvere: le funzioni $g$, $f$ e $h$ della
+    terminazione e della totalit\`a stanno fuori dalle MdT.
+
+    \begin{figure}[H]
+        \centering
+        \colorlet{col-reg}{orange!90!black}
+        \colorlet{col-cf}{red!80!black}
+        \colorlet{col-cs}{brown!80!black}
+        \colorlet{col-tot}{green!50!black}
+        \colorlet{col-mdt}{blue!80!black}
+        \begin{tikzpicture}[
+            scale=0.95,
+            classe/.style={thick, rounded corners=8pt},
+            nome/.style={anchor=north west, font=\small},
+            esempio/.style={font=\small}
+        ]
+            % Tutti i problemi
+            \draw[classe] (0, 0) rectangle (14, 9);
+            \node[nome] at (0.15, 8.9) {tutti i problemi};
+            \node[esempio, align=center] at (12.35, 4.4)
+                {{\Large ?} \\[6pt] $g \colon \mathbb{N} \to \mathbb{N}$ \\[2pt]
+                $f \colon \mathbb{N}^2 \to \mathbb{N}$ \\[2pt]
+                $h \colon \mathbb{N} \to \mathbb{N}$ \\[6pt]
+                non risolvibili \\ con una MdT};
+
+            % MdT: strutture di frase = linguaggi di Turing
+            \draw[classe, col-mdt] (0.4, 0.4) rectangle (10.6, 8.2);
+            \node[nome, col-mdt, font=\footnotesize] at (0.55, 8.15)
+                {MdT: strutture di frase $\equiv$ linguaggi di Turing $\equiv$ parziali
+                ricorsive};
+            \node[esempio, col-mdt] at (9.9, 4.3) {\Large ?};
+
+            % Totali
+            \draw[classe, col-tot] (0.8, 0.8) rectangle (9.2, 7.5);
+            \node[nome, col-tot] at (0.95, 7.45) {totali: ricorsive totali};
+
+            % Context sensitive
+            \draw[classe, col-cs, dashed] (1.2, 1.2) rectangle (8.0, 6.8);
+            \node[nome, col-cs] at (1.35, 6.75) {context sensitive};
+            \node[esempio, col-cs] at (7.1, 4.0) {$a^n b^n c^n$};
+
+            % CF: APND = CFG
+            \draw[classe, col-cf] (1.6, 1.6) rectangle (6.2, 6.0);
+            \node[nome, col-cf] at (1.75, 5.95) {CF: APND $\equiv$ CFG};
+
+            % CF deterministici: APD
+            \draw[classe, col-cf, dashed] (2.0, 2.0) rectangle (5.6, 5.2);
+            \node[nome, col-cf, font=\footnotesize, align=left] at (2.15, 5.15)
+                {CF deterministici: \\ APD};
+
+            % Regolari: DFA
+            \draw[classe, col-reg] (2.4, 2.4) rectangle (5.2, 4.0);
+            \node[nome, col-reg] at (2.55, 3.75) {regolari: DFA};
+        \end{tikzpicture}
+        \caption{Le classi di linguaggi, dai regolari alle strutture di frase, e i
+            problemi non risolvibili con una MdT.}
+        \label{fig:non-risolvibili}
+    \end{figure}
 
     %TEORICA%
     \chapter{Esercizi}
