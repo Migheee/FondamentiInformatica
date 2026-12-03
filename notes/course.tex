@@ -1,6 +1,6 @@
 \documentclass[a4paper, 11pt, oneside]{book}
 
-\usepackage{fontspec}
+\usepackage[no-math]{fontspec}
 \usepackage[margin=3.25cm]{geometry}
 \usepackage[italian]{babel}
 \usepackage{amsmath}
@@ -8,10 +8,30 @@
 \usepackage{amsthm}
 \usepackage{mathtools}
 \usepackage{tikz}
+% Con LuaLaTeX i simboli delle formule si possono copiare e cercare nel PDF solo se ai
+% font matematici si associa il carattere Unicode di ogni simbolo: qui si attiva questa
+% associazione e si caricano le tabelle standard (newtxmath aggiunge le sue). Con
+% XeLaTeX non serve e queste righe non hanno effetto
+\ifdefined\directlua
+    \protected\def\pdfglyphtounicode{\pdfextension glyphtounicode}
+    \protected\def\pdfgentounicode{\pdfvariable gentounicode}
+    \pdfgentounicode=1
+    \input{glyphtounicode}
+    \IfFileExists{glyphtounicode-ntx.tex}{\input{glyphtounicode-ntx}}{}
+\fi
 \usepackage{XCharter}
 \usepackage[xcharter]{newtxmath}
+% newtxmath cerca il font del testo in OT1, dove quello caricato da fontspec non esiste:
+% senza queste righe cifre e operatori finiscono in Computer Modern
+\DeclareSymbolFont{operators}{OT1}{XCharter-TLF}{m}{n}
+\SetSymbolFont{operators}{bold}{OT1}{XCharter-TLF}{b}{n}
+\DeclareSymbolFontAlphabet{\mathrm}{operators}
+\DeclareMathAlphabet{\mathit}{OT1}{XCharter-TLF}{m}{it}
+\SetMathAlphabet{\mathit}{bold}{OT1}{XCharter-TLF}{b}{it}
+\DeclareMathAlphabet{\mathbf}{OT1}{XCharter-TLF}{b}{n}
 \usepackage[hidelinks]{hyperref}
-\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{colortbl}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{tabularx}
@@ -26,7 +46,13 @@
 \usepackage{titletoc}
 \usepackage{caption}
 
+% Colore d'accento del documento e sue sfumature
+\definecolor{accento}{HTML}{1B4479}
+\definecolor{accentochiaro}{HTML}{8FA6C4}
+\definecolor{secondario}{HTML}{5B6470}
+
 \hypersetup{
+    colorlinks, allcolors=accento,
     pdftitle={Fondamenti dell'Informatica},
     pdfauthor={Michele Castenedoli}
 }
@@ -40,7 +66,7 @@ shapes.geometric}
 % --- IMPOSTAZIONI GLOBALI PER I GRAFI TIKZ ---
 % Assicura che tutti i nodi (stati degli automi e punti negli insiemi) abbiano esattamente la stessa dimensione
 \tikzset{
-    every state/.style={draw, thick, minimum size=2.5em, inner sep=2pt},
+    every state/.style={draw=accento, thick, minimum size=2.5em, inner sep=2pt},
     punto/.style={circle, fill, minimum size=3pt, inner sep=0pt},
     stato/.style={circle, fill, minimum size=3pt, inner sep=0pt},
     % Stile comune a tutti gli automi: frecce, spessore e distanza tra gli stati
@@ -55,37 +81,61 @@ shapes.geometric}
 }
 
 \defaultfontfeatures{}
-\setmonofont{JetBrainsMono Nerd Font}[
-    Scale=MatchLowercase, Contextuals=Alternate
-]
+% Se JetBrainsMono Nerd Font non \`e installato, usa Latin Modern Mono, che fa parte di
+% ogni distribuzione LaTeX (su qualsiasi sistema). Il grassetto viene dalla variante
+% Light, perch\'e quella normale non ne ha uno
+\IfFontExistsTF{JetBrainsMono Nerd Font}{%
+    \setmonofont{JetBrainsMono Nerd Font}[
+        Scale=MatchLowercase, Contextuals=Alternate
+    ]%
+}{%
+    \setmonofont{lmmono10-regular.otf}[
+        Scale=MatchLowercase,
+        ItalicFont=lmmono10-italic.otf,
+        BoldFont=lmmonolt10-bold.otf,
+        BoldItalicFont=lmmonolt10-boldoblique.otf
+    ]%
+}
 
-% Elenchi compatti, con punto grigio
+% Elenchi compatti, con punto e numeri nel colore d'accento
 \setlist[itemize]{nosep, leftmargin=2em, topsep=3pt, partopsep=0pt,
-    label=\textcolor{black!50}{\small\textbullet}}
-\setlist[enumerate]{nosep, leftmargin=2em, topsep=3pt, partopsep=0pt}
+    label=\textcolor{accento}{\small\textbullet}}
+\setlist[enumerate]{nosep, leftmargin=2em, topsep=3pt, partopsep=0pt,
+    font=\color{accento}}
 
 % Evita righe isolate a inizio o fine pagina
 \widowpenalty=10000
 \clubpenalty=10000
 
-% Colori delle figure: solo grigi, per la stampa in bianco e nero
-\colorlet{evidenza}{black!70}
+% Colori delle figure. Lo sfondo tenue resta grigio: alcune didascalie lo chiamano cos\`i
+\colorlet{evidenza}{accento}
 \colorlet{tenue}{black!8}
 
-% Capitoli: numero grande in grigio, barra verticale e titolo in maiuscoletto
-\newcommand{\numerocapitolo}{\fontsize{60}{60}\selectfont}
-\titleformat{\chapter}[block]
-    {\normalfont\LARGE}
-    {{\color{black!45}\numerocapitolo\thechapter}\hspace{12pt}\vline}
-    {12pt}
-    {\scshape}
+% Filetti delle tabelle
+\arrayrulecolor{accento}
+
+% Capitoli: numero grande nel colore d'accento, titolo e filetto a tutta larghezza
+\newcommand{\numerocapitolo}{\fontsize{64}{64}\selectfont}
+\newcommand{\filettocapitolo}{%
+    \vspace{10pt}{\color{accento}\hrule height 1.6pt width 3.2cm\relax
+    \kern-0.4pt\hrule height 0.4pt\relax}}
+\titleformat{\chapter}[display]
+    {\normalfont\raggedright}
+    {\color{accento}\numerocapitolo\thechapter}
+    {6pt}
+    {\Huge}
+    [\filettocapitolo]
 \titleformat{name=\chapter, numberless}[block]
-    {\normalfont\LARGE\scshape}{}{0pt}{}
-\titlespacing*{\chapter}{0pt}{50pt}{45pt}
+    {\normalfont\Huge\raggedright}{}{0pt}{}[\filettocapitolo]
+\titlespacing*{\chapter}{0pt}{0pt}{32pt}
+% Sezioni: il numero sporge nel margine, cos\`i i titoli restano allineati al testo
+\newcommand{\numeroamargine}[1]{\llap{\textcolor{accento}{#1}\hspace{0.8em}}}
 \titleformat{\section}
-    {\normalfont\Large\scshape\raggedright}{\thesection}{1em}{}
+    {\normalfont\Large\scshape\bfseries\color{accento}\raggedright}
+    {\numeroamargine{\normalfont\Large\thesection}}{0pt}{}
 \titleformat{\subsection}
-    {\normalfont\large\itshape}{\thesubsection}{1em}{}
+    {\normalfont\large\itshape\color{accento}}
+    {\numeroamargine{\normalfont\normalsize\thesubsection}}{0pt}{}
 
 % Numerazione sempre preceduta dal capitolo, anche nel Capitolo 0
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
@@ -93,49 +143,64 @@ shapes.geometric}
 
 % Indice: capitoli in maiuscoletto con il numero di pagina in grassetto
 \titlecontents{chapter}[1.5em]{\addvspace{1em}}
-    {\contentslabel{1.5em}\scshape}{\hspace*{-1.5em}\scshape}
-    {\hfill\bfseries\contentspage}
+    {\color{accento}\bfseries\contentslabel{1.5em}\scshape}
+    {\color{accento}\bfseries\hspace*{-1.5em}\scshape}
+    {\hfill\color{accento}\bfseries\contentspage}
+% Voci dell'indice in nero: solo i capitoli hanno il colore d'accento
+\AddToHook{cmd/tableofcontents/before}{\begingroup\hypersetup{linkcolor=.}}
+\AddToHook{cmd/tableofcontents/after}{\endgroup}
 % Spazio per numeri di pagina a tre cifre nell'indice
 \makeatletter
 \renewcommand{\@pnumwidth}{2em}
 \makeatother
 
-% Intestazione senza riga: sezione corrente a sinistra, pagina a destra
+% Intestazione: sezione corrente a sinistra, pagina a destra, filetto sottile
 \renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{\thechapter\enspace #1}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\scshape\rightmark}
-\fancyhead[R]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\scshape\color{secondario}\rightmark}
+\fancyhead[R]{\color{accento}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{accentochiaro}\hrule height \headrulewidth width \headwidth}}
 \setlength{\headheight}{14pt}
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
 
 % Didascalie: etichetta in maiuscoletto, testo in corsivo
-\captionsetup{font=small, labelfont=sc, textfont=it, labelsep=quad, skip=8pt}
+\captionsetup{font=small, labelfont={sc, color=accento}, textfont=it, labelsep=quad, skip=8pt}
 
-% Enunciati: intestazione in maiuscoletto e testo in corsivo, senza riquadri
+% Enunciati: intestazione in maiuscoletto nel colore d'accento, con un tratto che
+% sporge nel margine (pi\`u marcato per i teoremi) e testo in corsivo, senza riquadri
+\newcommand{\trattoenunciato}[1]{%
+    \llap{\color{accento}\rule[0.5ex]{0.75cm}{#1}\hspace{0.3cm}}}
 \newtheoremstyle{formale}
     {\topsep}% spazio sopra
     {\topsep}% spazio sotto
     {\itshape}% corpo
     {}% rientro
-    {\scshape}% intestazione
+    {\scshape\bfseries\color{accento}}% intestazione
     {.}% punto dopo l'intestazione
     {0.5em}% spazio dopo l'intestazione
-    {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont(#3)}}}
+    {\trattoenunciato{1.6pt}\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\normalcolor(#3)}}}
+\newtheoremstyle{formaledef}
+    {\topsep}{\topsep}{\itshape}{}{\scshape\bfseries\color{accento}}{.}{0.5em}
+    {\trattoenunciato{0.5pt}\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\normalcolor(#3)}}}
 \theoremstyle{formale}
 \newtheorem{theorem}{Teorema}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollario}
+\theoremstyle{formaledef}
 \newtheorem*{definition}{Definizione}
+% Nelle definizioni il termine definito \`e nel colore d'accento
+\AddToHook{env/definition/begin}{\DeclareEmphSequence{\upshape\color{accento}}}
 
 % Chiusura rispetto alle epsilon-transizioni: trattino e testo dritti, non un meno
 \DeclareMathOperator{\eclosure}{\varepsilon\text{-}closure}
 
 % Esempi: intestazione in corsivo, chiusi da un rombo
 \newenvironment{esempio}
-    {\begin{proof}[\textit{Esempio}]\renewcommand{\qedsymbol}{$\diamond$}}
+    {\begin{proof}[\textit{\color{accento}Esempio}]%
+    \renewcommand{\qedsymbol}{\textcolor{accento}{$\diamond$}}}
     {\end{proof}}
 
 % Va a pagina nuova solo se nella pagina corrente resta meno spazio di #1. A differenza
@@ -164,11 +229,9 @@ shapes.geometric}
 \AddToHook{cmd/section/before}{\spaziominimo{10\baselineskip}}
 \AddToHook{cmd/subsection/before}{\spaziominimo{7\baselineskip}}
 
-\definecolor{codeborder}{HTML}{707070}
-\definecolor{codeback}{HTML}{F0F0F0}
-\definecolor{codekeyword}{HTML}{1F3FA8}
+\colorlet{codekeyword}{accento}
 \definecolor{codecomment}{HTML}{6A737D}
-\definecolor{codestring}{HTML}{A31515}
+\definecolor{codestring}{HTML}{8A3B2A}
 
 \lstdefinelanguage{pseudo}{
     morekeywords={
@@ -190,22 +253,6 @@ shapes.geometric}
     \subsection*{Esercizio \arabic{escount}}% Genera il titolo non numerato nativamente
 }
 
-% Testo dell'esercizio, evidenziato rispetto alla soluzione
-\newtcolorbox{enunciato}{
-    enhanced,
-    breakable,
-    sharp corners,
-    boxrule=0pt,
-    leftrule=2pt,
-    colframe=codekeyword,
-    colback=codekeyword!5,
-    before skip=6pt,
-    after skip=10pt,
-    left=8pt,
-    right=8pt
-}
-
-
 % Titolo di una (parte di) dimostrazione, su una riga a s\'e
 \newcommand{\dimostrazione}[1]{
     \par\needspace{4\baselineskip}\medskip
@@ -213,27 +260,16 @@ shapes.geometric}
 }
 
 
-\newtcblisting{codice}[1][Codice]{
-    breakable,
-    enhanced,
-    sharp corners,
-    boxrule=0.6pt,
-    colframe=codeborder,
-    colback=codeback,
-    title=#1,
-    fonttitle=\bfseries,
-    coltitle=codeborder,
-    attach title to upper={\par\smallskip},
-    before skip=12pt,
-    after skip=12pt,
-    boxsep=4pt,
-    left=4pt,
-    right=4pt,
-    grow to left by=1cm,
-    grow to right by=1cm,
-    listing only,
-    listing options={
+% Codice: titolo in maiuscoletto e due filetti sottili, senza riquadro n\'e sfondo
+\newcommand{\titolocodice}[1]{%
+    \par\addvspace{10pt}\needspace{4\baselineskip}%
+    \noindent{\color{accento}\small\scshape\bfseries #1}\par\nobreak}
+\lstnewenvironment{codice}[1][Codice]{%
+    \titolocodice{#1}%
+    \lstset{
         language=pseudo,
+        frame=tb, framerule=0.4pt, rulecolor=\color{accentochiaro},
+        framesep=5pt, aboveskip=4pt, belowskip=12pt,
         basicstyle=\ttfamily\footnotesize,
         keywordstyle=\color{codekeyword}\bfseries,
         commentstyle=\color{codecomment}\itshape,
@@ -247,22 +283,45 @@ shapes.geometric}
         columns=fullflexible,
         keepspaces=true,
         literate={<-}{{←}}1 {->}{{→}}1 {<=}{{≤}}1 {>=}{{≥}}1 {!=}{{≠}}1
-    }
-}
+    }}{}
 
 \title{Fondamenti dell'Informatica}
 \author{Michele Castenedoli}
-\date{13 ottobre 2026}
+\date{Anno accademico 2026/2027}
 
 \begin{document}
     \begin{titlepage}
-        \centering
-        \vspace*{0.3\textheight}
-        {\LARGE\scshape Fondamenti dell'Informatica\par}
-        \vspace{1em}
-        {\large Appunti di Michele Castenedoli\par}
+        \raggedright
+        \vspace*{0.16\textheight}
+        \begin{tikzpicture}
+            % Automa decorativo, senza testo, largo quanto il testo (14,5 cm)
+            \begin{scope}[every node/.style={circle, draw=accento, line width=0.9pt,
+                minimum size=1.05cm, inner sep=0pt},
+                accentochiaro, line width=0.9pt, ->, >={Stealth},
+                shorten >=2pt, shorten <=2pt]
+                \node (a) at (0, 0) {};
+                \node (b) at (3.327, 0) {};
+                \node (c) at (6.654, 0) {};
+                \node (d) at (9.981, 0) {};
+                \node[fill=accento] (e) at (13.308, 0) {};
+                \node[minimum size=1.27cm] at (13.308, 0) {};
+                \draw (a) to (b);
+                \draw (b) to[out=115, in=65, looseness=6] (b);
+                \draw (b) to[bend left=28] (c);
+                \draw (c) to[bend left=28] (b);
+                \draw (c) to (d);
+                \draw[shorten >=5pt] (d) to (e);
+                \draw[shorten <=5pt] (e) to[bend left=22] (a);
+            \end{scope}
+        \end{tikzpicture}\par
+        \vspace{0.12\textheight}
+        {\fontsize{34}{40}\selectfont Fondamenti\\ dell'Informatica\par}
+        \vspace{16pt}
+        {\color{accento}\hrule height 1.6pt width 3.2cm}
+        \vspace{16pt}
+        {\large\color{secondario}Appunti di Michele Castenedoli\par}
         \vfill
-        {13 ottobre 2026\par}
+        {\color{secondario}Anno accademico 2026/2027\par}
     \end{titlepage}
 
     \frontmatter
@@ -6636,10 +6695,15 @@ shapes.geometric}
     Per scrivere queste funzioni si usa la \emph{$\lambda$-notazione}, che descrive una
     funzione senza doverle dare un nome:
     \begin{equation*}
-        f(x) = x + 1
+        \underbrace{f(x) = x + 1}_{\text{definizione del nome } f}
         \quad\rightsquigarrow\quad
-        \lambda x.\, x + 1.
+        \underbrace{\lambda x.\, x + 1}_{\text{la funzione, senza nome}}
     \end{equation*}
+    La scrittura $f(x) = x + 1$ \`e una definizione: d\`a il nome $f$ alla funzione che a
+    ogni $x$ associa $x + 1$. La $\lambda$-notazione scrive invece direttamente la
+    funzione, e con essa la stessa definizione diventa $f = \lambda x.\, x + 1$. Quindi
+    $f$ e $\lambda x.\, x + 1$ indicano la stessa funzione, mentre $f(x)$ e $x + 1$ sono
+    il suo valore in $x$.
     In generale, una funzione di $n$ variabili si scrive
     \begin{equation*}
         \lambda \underbrace{x_1 \dots x_n}_{\text{variabili di input}} .\,
@@ -8289,8 +8353,12 @@ INTERPRETE(x1, x2)
     $y_1, \dots, y_m$. Il teorema dice che il programma specializzato, cio\`e quello in
     cui l'input noto \`e integrato nel codice, ha a sua volta un codice,
     $\text{\textsc{Spec}}^n_m(x, y_1, \dots, y_m)$, che dipende in modo ricorsivo dal programma
-    originale $x$ e dall'input specializzato $y_1, \dots,
-    y_m$. Conta per\`o che $\text{\textsc{Spec}}$ sia anche calcolabile, cio\`e totale
+    originale $x$ e dall'input specializzato $y_1, \dots, y_m$. In altre parole, il
+    codice della MdT $x$ specializzata sull'input $y$ dipende \emph{funzionalmente} da
+    $x$ e $y$: il codice del programma specializzato \`e costruito a partire dal codice
+    originale $x$ e dall'input specializzato $y$.
+
+    Conta per\`o che $\text{\textsc{Spec}}$ sia anche calcolabile, cio\`e totale
     ricorsiva. Si parte dalla MdT originale $x$, non specializzata, e la si passa allo
     \emph{specializzatore} insieme alla sequenza dei parametri da specializzare
     $y_1, \dots, y_m$; lo specializzatore scrive la MdT specializzata, cio\`e ne
@@ -8300,6 +8368,28 @@ INTERPRETE(x1, x2)
     Teorema~\ref{thm:parziali-mdt}, parziale ricorsiva. Inoltre lo specializzatore
     termina su ogni input, perch\'e scrive il codice senza eseguire $P_x$:
     $\text{\textsc{Spec}}$ \`e quindi totale, e dunque totale ricorsiva.
+
+    $\text{\textsc{Spec}}(x, y)$, scritto anche $S(x, y)$, rappresenta quindi il fatto che si
+    ha un modo algoritmico totale, cio\`e ricorsivo totale, per costruire il nuovo codice
+    a partire da quello originale $x$ e dall'input specializzato $y$. Una descrizione
+    algoritmica possibile, fatta di passi meccanici che terminano sempre, \`e la
+    seguente:
+    \begin{enumerate}
+        \item si fattorizza $x$, ottenendo le quintuple di $\mathcal{M}_x$;
+        \item si rinumerano gli stati di $\mathcal{M}_x$, sommando a ogni indice una
+            costante, cos\`i da lasciare liberi i primi indici per gli stati nuovi;
+        \item si aggiungono le quintuple di un pezzo iniziale che, partendo dall'input
+            $z$, va a sinistra oltre $z$, dove il nastro \`e vuoto, scrive le cifre di
+            $y$ e il separatore $\$$, e torna alla posizione di partenza: basta uno
+            stato nuovo per ogni simbolo da scrivere;
+        \item si collega l'ultimo stato del pezzo iniziale allo stato iniziale,
+            rinumerato, di $\mathcal{M}_x$;
+        \item si calcola il numero di G\"odel delle quintuple ottenute: \`e
+            $\text{\textsc{Spec}}(x, y)$.
+    \end{enumerate}
+    Ogni passo lavora sulle quintuple, cio\`e sulla sintassi, e non esegue mai $P_x$.
+    Da questo codice si ottiene poi la funzione
+    $\varphi_{\text{\textsc{Spec}}(x, y)} = \lambda z.\, \varphi_x(y, z)$.
 
     \begin{figure}[H]
         \centering
