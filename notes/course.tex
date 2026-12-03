@@ -8677,18 +8677,13 @@ G(x)
         Per assurdo, si suppone che $h$ esista, e si costruisce la funzione $h'$ tale che
         $h'(n)$ \`e l'indice dell'$n$-esima funzione totale:
         \begin{align*}
-            h'(0) &= \mu y.\; h(y) = 1, \\
-            h'(x + 1) &= \mu y.\; \bigl(y > h'(x) \land h(y) = 1\bigr).
+            h'(0) &= \min \{y \mid h(y) = 1\}, \\
+            h'(x + 1) &= \min \{y \mid y > h'(x) \land h(y) = 1\}.
         \end{align*}
         $h'(0)$ \`e il pi\`u piccolo indice $y$ con $h(y) = 1$, cio\`e con $\varphi_y$
         totale, e $h'(x + 1)$ prende la funzione totale successiva. Quindi
         $h'(0) < h'(1) < h'(2) < \dots$ sono, in ordine, tutti gli indici di funzioni
-        totali. La definizione ha la forma della ricorsione primitiva, con un caso base e
-        un passo, ma usa la minimizzazione, quindi $h'$ non \`e primitiva
-        ricorsiva.\footnote{Negli appunti della lezione accanto alla definizione di $h'$
-        compare ``primitiva ricorsiva'': va letto come ``definita con lo schema della
-        ricorsione primitiva'', perch\'e la $\mu$ non fa parte degli schemi primitivi
-        ricorsivi.} \`E per\`o totale ricorsiva: i test $h(y) = 1$ terminano perch\'e
+        totali. La funzione $h'$ \`e totale ricorsiva: i test $h(y) = 1$ terminano perch\'e
         $h$ \`e totale ricorsiva, e un $y$ adatto esiste sempre, perch\'e le funzioni
         totali hanno infiniti indici.
 
@@ -8696,7 +8691,7 @@ G(x)
         \begin{equation*}
             f = \lambda x.\, \varphi_{h'(x)}(x) + 1.
         \end{equation*}
-        Il valore $h'(x)$ \`e scelto dalla $\mu$ solo tra gli $y$ con $h(y) = 1$, quindi
+        Il minimo $h'(x)$ \`e scelto solo tra gli $y$ con $h(y) = 1$, quindi
         $h(h'(x)) = 1$: per definizione di $h$, $\varphi_{h'(x)}$ \`e totale. Allora $f$
         \`e totale. \`E anche calcolabile, perch\'e
         \begin{equation*}
@@ -8878,19 +8873,7 @@ G(x)
             = \{y \in \mathbb{N} \mid \varphi_x(y)\downarrow\}:
     \end{equation*}
     \`e una notazione che rappresenta sempre il dominio della funzione $\varphi_x$, cio\`e
-    l'insieme degli input su cui la MdT di indice $x$ termina. Per esempio, se $x$ \`e
-    il codice del successore, $W_x = \mathbb{N}$; se \`e il codice di
-    \texttt{while true}, $W_x = \emptyset$; se \`e il codice della macchina per la
-    radice quadrata esatta, $W_x = \{0, 1, 4, 9, \dots\}$; se \`e il codice della
-    macchina per $\{a^{2n}\}$ dell'esempio precedente, $W_x$ \`e l'insieme dei numeri
-    pari. Poich\'e i linguaggi di Turing sono i domini delle MdT,
-    \begin{equation*}
-        L \text{ \`e un linguaggio di Turing} \iff L = W_x \text{ per qualche } x,
-    \end{equation*}
-    e la lista $W_0, W_1, W_2, \dots$ contiene tutti i linguaggi di Turing, come
-    $\varphi_0, \varphi_1, \varphi_2, \dots$ contiene tutte le funzioni calcolabili.
-    $W_x$ dipende solo dalla funzione $\varphi_x$: programmi diversi che calcolano la
-    stessa funzione hanno lo stesso $W$.
+    l'insieme degli input su cui la MdT di indice $x$ termina.
 
     La Figura~\ref{fig:non-risolvibili} mette insieme le classi di linguaggi viste nel
     corso e i problemi che una MdT non pu\`o risolvere: le funzioni $g$, $f$ e $h$ della
@@ -8951,6 +8934,187 @@ G(x)
             problemi non risolvibili con una MdT.}
         \label{fig:non-risolvibili}
     \end{figure}
+
+    \section{Insiemi ricorsivamente enumerabili}
+    \label{sec:insiemi-re}
+    Gli insiemi ricorsivamente enumerabili sono gli insiemi i cui elementi possono
+    essere costruiti in modo algoritmico.
+
+    \begin{definition}[Insieme ricorsivamente enumerabile]
+        Un insieme $I \subseteq \mathbb{N}$ \`e \emph{ricorsivamente enumerabile} (r.e.)
+        se e solo se esiste una funzione $\varphi \colon \mathbb{N} \to \mathbb{N}$
+        parziale ricorsiva tale che $I = \operatorname{dom} \varphi$.
+    \end{definition}
+
+    \textit{Nota bene}: $W_x$ denota sempre un insieme r.e., per definizione. Infatti
+    $W_x = \operatorname{dom} \varphi_x$, e $\varphi_x$ \`e parziale ricorsiva, quindi
+    $W_x$ ha proprio la forma $I = \operatorname{dom} \varphi$ richiesta dalla
+    definizione.
+
+    Per un insieme r.e.\ $A$ la funzione \emph{semicaratteristica} \`e definita come
+    \begin{equation*}
+        \Psi_A(x) =
+        \begin{cases}
+            1 & \text{se } x \in A, \\
+            \uparrow & \text{altrimenti } (x \notin A),
+        \end{cases}
+    \end{equation*}
+    quindi $\operatorname{dom} \Psi_A = A$. A differenza della funzione caratteristica,
+    quando $x \notin A$ non restituisce $0$, ma diverge.
+
+    $\Psi_A$ \`e parziale ricorsiva. Se $A = \operatorname{dom} \varphi$, con $\varphi$
+    parziale ricorsiva, allora
+    \begin{equation*}
+        \Psi_A(x) = S(Z(\varphi(x))),
+    \end{equation*}
+    dove $Z = \lambda y.\, 0$ \`e la funzione zero e $S$ il successore. Se $\varphi(x)$
+    converge, il suo output va in $Z$, che lo trasforma in $0$, e $S$ lo fa diventare
+    $1$; se $\varphi(x)$ diverge, non c'\`e nessun output da passare a $Z$, e tutta la
+    composizione resta indefinita. Le funzioni parziali ricorsive sono chiuse per
+    composizione, quindi $\Psi_A$ \`e parziale ricorsiva, e
+    $\operatorname{dom} \Psi_A = \operatorname{dom} \varphi = A$.
+
+    Quindi, se dato $A$ si \`e in grado di fornire l'algoritmo che determina tutti gli
+    elementi di $A$, che pu\`o divergere sugli elementi non in $A$ e solo su quelli, si
+    sta dimostrando che $A$ \`e r.e. Infatti un tale algoritmo calcola una funzione
+    parziale ricorsiva $\varphi$ che converge su ogni elemento di $A$ e diverge solo
+    sugli elementi che non sono in $A$, cio\`e $A = \operatorname{dom} \varphi$: $A$ \`e
+    r.e.\ per definizione.
+
+    \section{Insiemi ricorsivi}
+    \label{sec:insiemi-ricorsivi}
+    \begin{definition}[Insieme ricorsivo]
+        Un insieme $A \subseteq \mathbb{N}$ \`e \emph{ricorsivo} se la sua funzione
+        caratteristica
+        \begin{equation*}
+            f_A(x) =
+            \begin{cases}
+                1 & \text{se } x \in A, \\
+                0 & \text{se } x \notin A
+            \end{cases}
+        \end{equation*}
+        \`e totale ricorsiva, cio\`e se esiste un algoritmo che la calcola.
+    \end{definition}
+
+    Un insieme ricorsivo \`e anche r.e.:
+    \begin{equation*}
+        \mathrm{RIC} \subseteq \mathrm{RE}.
+    \end{equation*}
+    Infatti, se $f_A$ \`e totale ricorsiva, il programma che calcola $f_A(x)$ e, se il
+    risultato \`e $1$, restituisce $1$, altrimenti entra in \texttt{while true}, calcola
+    la funzione semicaratteristica $\Psi_A$: la guardia si controlla sempre in tempo
+    finito, perch\'e $f_A$ termina su ogni input, quindi $\Psi_A$ \`e parziale ricorsiva
+    e $A = \operatorname{dom} \Psi_A$ \`e r.e.
+
+    \begin{theorem}[Teorema di Post]
+        \label{thm:post}
+        Un insieme $A \subseteq \mathbb{N}$ \`e ricorsivo se e solo se $A$ e
+        $\bar{A}$ sono r.e.
+    \end{theorem}
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:post}]
+        \textsc{Verso} ($\Rightarrow$). Se $A$ \`e ricorsivo, la sua funzione
+        caratteristica $f_A$ \`e totale ricorsiva. Con $f_A$ si costruiscono le funzioni
+        semicaratteristiche di $A$ e di $\bar{A}$:
+        \begin{align*}
+            \Psi_A(x) &=
+            \begin{cases}
+                1 & \text{se } f_A(x) = 1 \ (x \in A), \\
+                \text{\texttt{while true do x = x}} & \text{se } f_A(x) = 0
+            \end{cases}
+            =
+            \begin{cases}
+                1 & \text{se } x \in A, \\
+                \uparrow & \text{se } x \notin A,
+            \end{cases} \\[4pt]
+            \Psi_{\bar{A}}(x) &=
+            \begin{cases}
+                1 & \text{se } f_A(x) = 0 \ (x \notin A \equiv x \in \bar{A}), \\
+                \text{\texttt{while true do x = x}} & \text{se } f_A(x) = 1
+            \end{cases}
+            =
+            \begin{cases}
+                1 & \text{se } x \in \bar{A}, \\
+                \uparrow & \text{se } x \notin \bar{A}.
+            \end{cases}
+        \end{align*}
+        Poich\'e $f_A$ termina su ogni input, le guardie si controllano sempre in tempo
+        finito, quindi $\Psi_A$ e $\Psi_{\bar{A}}$ sono parziali ricorsive, con
+        $\operatorname{dom} \Psi_A = A$ e $\operatorname{dom} \Psi_{\bar{A}} =
+        \bar{A}$: $A$ e $\bar{A}$ sono r.e.
+
+        \medskip
+        \textsc{Verso} ($\Leftarrow$). Se $A$ e $\bar{A}$ sono r.e., le loro funzioni
+        semicaratteristiche sono parziali ricorsive:
+        \begin{equation*}
+            \Psi_A(x) =
+            \begin{cases}
+                1 & \text{se } x \in A, \\
+                \uparrow & \text{se } x \notin A,
+            \end{cases}
+            \qquad
+            \Psi_{\bar{A}}(x) =
+            \begin{cases}
+                1 & \text{se } x \notin A, \\
+                \uparrow & \text{se } x \in A.
+            \end{cases}
+        \end{equation*}
+        Con queste si vuole calcolare $f_A$. Il programma seguente, eseguito in
+        sequenza, non funziona:
+        \needspace{7\baselineskip}
+\begin{codice}[Tentativo in sequenza]
+input x
+if Psi_A(x) termina then return 1
+if Psi_notA(x) termina then return 0
+\end{codice}
+        \noindent Se $x \notin A$, la prima guardia esegue $\Psi_A(x)$, che diverge: il
+        programma resta bloccato l\`i e non arriva mai al secondo \texttt{if}. Bisogna
+        invece eseguire le due funzioni \emph{in parallelo}, alternando i passi: un passo
+        della macchina per $\Psi_A$, un passo di quella per $\Psi_{\bar{A}}$, e cos\`i
+        via. Appena una delle due termina, si restituisce il suo output, $1$ se ha
+        terminato $\Psi_A$ e $0$ se ha terminato $\Psi_{\bar{A}}$:
+        \begin{equation*}
+            \Psi_A(x) \parallel \Psi_{\bar{A}}(x).
+        \end{equation*}
+
+        Alternare i passi si pu\`o, perch\'e un'esecuzione \`e una sequenza di passi, ognuno
+        dei quali \`e finito. Lo stato della macchina dopo ogni passo \`e la sua descrizione
+        istantanea, un oggetto finito che si pu\`o salvare e riprendere, e la macchina
+        universale simula un passo alla volta, applicando una quintupla, senza mai
+        lanciare un'esecuzione che pu\`o non finire:
+        \needspace{9\baselineskip}
+\begin{codice}[Esecuzione in parallelo]
+dA = descrizione iniziale della macchina per Psi_A su x
+dB = descrizione iniziale della macchina per Psi_notA su x
+ripeti:
+    dA = un passo a partire da dA
+    se dA e' una configurazione finale: return 1
+    dB = un passo a partire da dB
+    se dB e' una configurazione finale: return 0
+\end{codice}
+        \noindent Il programma termina sempre, perch\'e per ogni $x$ vale esattamente uno
+        tra $x \in A$ e $x \in \bar{A}$: almeno una delle due macchine si ferma dopo un
+        numero finito di passi, e al massimo una, quindi la risposta non \`e mai
+        ambigua. L'altra macchina diverge, ma non la si aspetta.
+
+        In termini di funzioni, si usano le funzioni dei passi della dimostrazione del
+        Teorema~\ref{thm:parziali-mdt}. Siano $\mathcal{M}_a$ e $\mathcal{M}_b$ le MdT
+        che calcolano $\Psi_A$ e $\Psi_{\bar{A}}$, con stati finali $q_a$ e $q_b$, e siano
+        $P^a(t, x)$ e $P^b(t, x)$ i loro stati dopo $t$ passi sull'input $x$. Queste
+        funzioni sono totali, anche se la macchina non si ferma mai. Allora
+        \begin{align*}
+            t^*(x) &= \min \{t \mid P^a(t, x) = q_a \lor P^b(t, x) = q_b\}, \\
+            f_A(x) &=
+            \begin{cases}
+                1 & \text{se } P^a(t^*(x), x) = q_a, \\
+                0 & \text{altrimenti}.
+            \end{cases}
+        \end{align*}
+        Separatamente, la minimizzazione che cerca il passo in cui si ferma una sola
+        macchina pu\`o divergere; questa invece termina sempre, perch\'e per ogni $x$ una
+        delle due macchine si ferma. Quindi $f_A$ \`e totale ricorsiva, e $A$ \`e
+        ricorsivo.
+    \end{proof}
 
     %TEORICA%
     \chapter{Esercizi}
