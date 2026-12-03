@@ -8458,8 +8458,18 @@ INTERPRETE(x1, x2)
         \text{\textsc{Source}}).
     \end{equation*}
     Il programma $\text{\textsc{Target}}$ \`e scritto nel linguaggio in cui \`e scritto
-    $\text{\textsc{Int}}$, che pu\`o non essere $L$. Il compilatore \`e quindi
-    $\text{\textsc{Comp}} = \lambda s.\, \text{\textsc{Spec}}(\text{\textsc{Int}}, s)$:
+    $\text{\textsc{Int}}$, che pu\`o non essere $L$. Negli appunti della lezione la stessa
+    catena \`e scritta con la macchina universale $u$ e un programma $x$:
+    \begin{equation*}
+        \varphi_u(x, y) = \varphi_x(y) = \varphi_{s(u, x)}(y).
+    \end{equation*}
+    Esiste quindi un algoritmo, lo specializzatore, che traduce $x$ in $s(u, x)$
+    preservando la funzionalit\`a, cio\`e la semantica: $s(u, x)$ si comporta come il
+    compilato di $x$,\footnote{Negli appunti della lezione si dice che $s(u, x)$ ``si
+    comporta come un compilatore per $x$''. Pi\`u precisamente, $s(u, x)$ \`e il
+    programma compilato, mentre il compilatore \`e la trasformazione
+    $x \mapsto s(u, x)$.} e il compilatore \`e la trasformazione
+    $\text{\textsc{Comp}} = \lambda s.\, \text{\textsc{Spec}}(\text{\textsc{Int}}, s)$, che
     specializza l'interprete sul programma sorgente.
 
     \begin{esempio}
@@ -8489,9 +8499,12 @@ INTERPRETE(x1, x2)
 
         \textsc{Specializzazione}. Con $s$ fissato, lo specializzatore conosce tutto il
         programma: fa la fattorizzazione una volta sola e, sapendo in ogni punto quale
-        istruzione arriva, elimina i controlli sul tipo di istruzione, come il ramo
-        \textbf{else} nell'esempio del teorema SMN. Resta solo il lavoro vero, in
-        linguaggio macchina:
+        istruzione arriva, toglie dalla macchina universale tutto il superfluo, come il
+        ramo \textbf{else} nell'esempio del teorema SMN. Per esempio, se nel suo ciclo
+        l'interprete controlla, dati lo stato e il simbolo corrente, se deve eseguire una
+        divisione, la macchina specializzata sul fattoriale non ha questo controllo,
+        perch\'e il fattoriale non divide mai. Resta solo il lavoro vero, in linguaggio
+        macchina:
 \begin{codice}[Target: fattoriale compilato]
 r = 1
 while x != 0 {
@@ -8525,6 +8538,12 @@ return r
         $\text{\textsc{Int}}$ su $s$ e $x$: l'uguaglianza
         $\varphi_{\text{\textsc{Target}}} = \varphi_{\text{\textsc{Source}}}$ vale comunque, ma la
         decodifica resta, e il programma non \`e pi\`u veloce.
+
+        In conclusione, $\text{\textsc{Source}}$, l'interprete e $\text{\textsc{Target}}$ sono tre
+        programmi diversi sintatticamente, ma semanticamente calcolano la stessa
+        funzione: l'interprete con il primo input fissato a $s$, cio\`e
+        $\varphi_{\text{\textsc{Int}}}(s, x) = \varphi_{\text{\textsc{Source}}}(x) =
+        \varphi_{\text{\textsc{Target}}}(x) = x!$.
     \end{esempio}
 
     \section{Problemi insolubili}
@@ -8665,6 +8684,49 @@ GTILDE(x)
     poi lo si trova, eseguendo il programma su tutti gli input in parallelo, un passo
     alla volta. Al secondo no, perch\'e non si arriva mai al momento in cui si pu\`o dire
     che nessun input terminer\`a.
+
+    \section{Insiemi e funzioni}
+    \label{sec:insiemi-funzioni}
+    Come per i linguaggi formali (Sezione~\ref{sec:funzioni-linguaggi}), dove al
+    linguaggio $\{a^{f(n)} \mid n \in \mathbb{N}\}$ corrisponde la funzione $f$, anche
+    gli insiemi si possono rappresentare con funzioni.
+
+    \begin{definition}[Funzione caratteristica]
+        Sia $\Pi \subseteq \mathbb{N}$. La \emph{funzione caratteristica} di $\Pi$ \`e
+        \begin{equation*}
+            f_\Pi(x) =
+            \begin{cases}
+                1 & \text{se } x \in \Pi, \\
+                0 & \text{se } x \notin \Pi.
+            \end{cases}
+        \end{equation*}
+    \end{definition}
+
+    Ci si chiede se si possano indebolire i vincoli sulla funzione caratteristica. Sia
+    \begin{equation*}
+        \mathcal{H} = \{(x, y) \mid \varphi_x(y)\downarrow\}
+    \end{equation*}
+    l'insieme delle coppie (programma, input) in cui il programma termina. Il problema
+    della terminazione chiede se la sua funzione caratteristica
+    \begin{equation*}
+        f_\mathcal{H}(x, y) =
+        \begin{cases}
+            1 & \text{se } (x, y) \in \mathcal{H}, \\
+            0 & \text{se } (x, y) \notin \mathcal{H}
+        \end{cases}
+    \end{equation*}
+    sia totale ricorsiva. Come cambierebbe il problema se la funzione fosse parziale? Si
+    accetta che una delle due risposte non venga data:
+    \begin{equation*}
+        f(x, y) =
+        \begin{cases}
+            1 & \text{se } \varphi_x(y)\downarrow \iff (x, y) \in \mathcal{H}, \\
+            \uparrow & \text{se } \varphi_x(y)\uparrow \iff (x, y) \notin \mathcal{H}.
+        \end{cases}
+    \end{equation*}
+    Questa funzione \`e calcolabile: con la macchina universale si esegue $P_x$ su $y$ e,
+    se termina, si restituisce $1$. Si ottiene cos\`i una MdT che calcola $f$, quindi $f$
+    \`e Turing calcolabile e, per il Teorema~\ref{thm:parziali-mdt}, parziale ricorsiva.
 
     %TEORICA%
     \chapter{Esercizi}
