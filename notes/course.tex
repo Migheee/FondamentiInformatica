@@ -11416,6 +11416,70 @@ ripeti:
     in contraddizione con $|v| > 0$: $z_2 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
     regolare.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{b^{3n} c^{4n} \mid n \geq 0\}, \qquad \Sigma = \{a, b, c\},
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma $b^l c^p$,
+    con $l, p \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists d \in \mathbb{N}.\; (l = 3d \land p = 4d).
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = b^{3k} c^{4k} \in \mathcal{L}, \qquad |z| = 7k \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel
+    primo blocco $b^{3k}$, quindi
+    \begin{equation*}
+        z_i = b^{3k + (i - 1)|v|} c^{4k}, \qquad z_0 = b^{3k - |v|} c^{4k}.
+    \end{equation*}
+    Dalle condizioni di appartenenza
+    \begin{equation*}
+        \begin{cases}
+            3k - |v| = 3d, \\
+            4k = 4d
+        \end{cases}
+        \implies d = k \implies 3k - |v| = 3k \iff |v| = 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_0 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^{2n} b c^{4n} \mid n \geq 0\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $a^d b c^e$, con $d, e \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists m \in \mathbb{N}.\; (d = 2m \land e = 4m).
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = a^{2k} b c^{4k} \in \mathcal{L}, \qquad |z| = 6k + 1 \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel
+    primo blocco $a^{2k}$, quindi
+    \begin{equation*}
+        z_i = a^{2k + (i - 1)|v|} b c^{4k}, \qquad z_0 = a^{2k - |v|} b c^{4k}.
+    \end{equation*}
+    Dalle condizioni di appartenenza
+    \begin{equation*}
+        \begin{cases}
+            2k - |v| = 2m, \\
+            4k = 4m
+        \end{cases}
+        \implies m = k \implies 2k - |v| = 2k \iff |v| = 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_0 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
     \section{Linguaggi CF e automi a pila}
     Gli esercizi seguenti riguardano i linguaggi CF: si costruiscono automi a pila che li
     riconoscono e grammatiche che li generano.
