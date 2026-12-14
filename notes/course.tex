@@ -11302,6 +11302,120 @@ ripeti:
     regolare. Anche $i = 0$ avrebbe funzionato: $z_0 = 0^{k - |v|} 1^k 0^{2k}$ d\`a
     $(k - |v|) + k = 2k - |v| \neq 2k$.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^n 1^{2n} \mid n \geq 0\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma $0^a 1^b$,
+    con $a, b \in \mathbb{N}$ e $b = 2a$. Fissato $k \in \mathbb{N}$ arbitrario, si
+    sceglie
+    \begin{equation*}
+        z = 0^k 1^{2k} \in \mathcal{L}, \qquad |z| = 3k \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel
+    primo blocco $0^k$, quindi
+    \begin{equation*}
+        z_i = 0^{k + (i - 1)|v|} 1^{2k}, \qquad z_0 = 0^{k - |v|} 1^{2k}.
+    \end{equation*}
+    Dalla condizione di appartenenza
+    \begin{equation*}
+        2k = 2(k - |v|) \iff |v| = 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_0 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^{2n} 1 0^{n + 2} \mid n \geq 0\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $0^a 1 0^b$, con $a, b \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists c.\; (a = 2c \land b = c + 2).
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = 0^{2k} 1 0^{k + 2} \in \mathcal{L}, \qquad |z| = 3k + 3 \geq k,
+    \end{equation*}
+    che sta in $\mathcal{L}$ con $c = k$. Per ogni suddivisione $z = uvw$ con
+    $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel primo blocco $0^{2k}$, che ha almeno
+    $k$ simboli, quindi
+    \begin{equation*}
+        z_i = 0^{2k + (i - 1)|v|} 1 0^{k + 2}, \qquad z_0 = 0^{2k - |v|} 1 0^{k + 2}.
+    \end{equation*}
+    Dalle condizioni di appartenenza
+    \begin{equation*}
+        \begin{cases}
+            2k - |v| = 2c, \\
+            k + 2 = c + 2
+        \end{cases}
+        \implies c = k \implies 2k - |v| = 2k \iff |v| = 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_0 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^m a^h \mid m \geq 0,\; n \geq h\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $a^l b^p a^o$, con $l, p, o \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists c \in \mathbb{N}.\; o + c = l,
+    \end{equation*}
+    cio\`e $l \geq o$. Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = a^k b a^k \in \mathcal{L}, \qquad |z| = 2k + 1 \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel
+    primo blocco $a^k$, quindi
+    \begin{equation*}
+        z_i = a^{k + (i - 1)|v|} b a^k, \qquad z_0 = a^{k - |v|} b a^k.
+    \end{equation*}
+    Dalla condizione di appartenenza
+    \begin{equation*}
+        \exists c \in \mathbb{N}.\; k + c = k - |v| \implies |v| = -c \leq 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_0 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^m c^h \mid n - m \leq h\}
+    \end{equation*}
+    non \`e regolare.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $a^l b^p c^o$, con $l, p, o \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists d \in \mathbb{N}.\; l + d = o + p,
+    \end{equation*}
+    cio\`e $l \leq o + p$. Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = a^k b^0 c^k \in \mathcal{L}, \qquad |z| = 2k \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvw$ con $|uv| \leq k$ e $|v| > 0$, $u$ e $v$ stanno nel
+    primo blocco $a^k$, quindi
+    \begin{equation*}
+        z_i = a^{k + (i - 1)|v|} b^0 c^k, \qquad z_2 = a^{k + |v|} b^0 c^k.
+    \end{equation*}
+    Dalla condizione di appartenenza
+    \begin{equation*}
+        \exists d \in \mathbb{N}.\; k + |v| + d = k + 0 \implies |v| = -d \leq 0,
+    \end{equation*}
+    in contraddizione con $|v| > 0$: $z_2 \notin \mathcal{L}$, e $\mathcal{L}$ non \`e
+    regolare.
+
     \section{Linguaggi CF e automi a pila}
     Gli esercizi seguenti riguardano i linguaggi CF: si costruiscono automi a pila che li
     riconoscono e grammatiche che li generano.
