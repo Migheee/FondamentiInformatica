@@ -8962,6 +8962,10 @@ G(x)
     quindi $\operatorname{dom} \Psi_A = A$. A differenza della funzione caratteristica,
     quando $x \notin A$ non restituisce $0$, ma diverge.
 
+    Per questo gli insiemi r.e.\ si dicono anche \emph{semidecidibili}: la funzione
+    semicaratteristica, parziale ricorsiva, decide se un elemento appartiene ad $A$, ma
+    non riesce a dare una risposta per gli elementi che non sono in $A$.
+
     $\Psi_A$ \`e parziale ricorsiva. Se $A = \operatorname{dom} \varphi$, con $\varphi$
     parziale ricorsiva, allora
     \begin{equation*}
@@ -9194,7 +9198,145 @@ return 0
         funzione caratteristica totale di $A$, e $A$ \`e ricorsivo.
     \end{esempio}
 
-    
+    La Figura~\ref{fig:ric-re} mette a confronto le due classi di insiemi: ogni insieme
+    ricorsivo \`e r.e., ma esistono insiemi r.e.\ che non sono ricorsivi, e insiemi che
+    non sono nemmeno r.e.
+
+    \begin{figure}[H]
+        \centering
+        \colorlet{col-ric}{green!50!black}
+        \colorlet{col-re}{blue!80!black}
+        \begin{tikzpicture}[
+            scale=0.95,
+            classe/.style={thick, rounded corners=8pt},
+            nome/.style={anchor=north west, font=\small},
+            esempio/.style={font=\small}
+        ]
+            % Tutti gli insiemi
+            \draw[classe] (0, 0) rectangle (13, 6);
+            \node[nome] at (0.15, 5.9) {tutti gli insiemi $A \subseteq \mathbb{N}$};
+            \node[esempio] at (11.7, 3) {\Large ?};
+
+            % Insiemi r.e.
+            \draw[classe, col-re] (0.4, 0.4) rectangle (10.4, 5.2);
+            \node[nome, col-re] at (0.55, 5.15)
+                {r.e.\ (semidecidibili): $\exists\, \Psi_A$ parziale ricorsiva};
+            \node[esempio, col-re] at (8.4, 2.6) {$K$ \ ?};
+
+            % Insiemi ricorsivi
+            \draw[classe, col-ric] (0.8, 0.8) rectangle (6.4, 4.4);
+            \node[nome, col-ric, align=left] at (0.95, 4.35)
+                {ricorsivi (decidibili): \\ $\exists\, f_A$ totale ricorsiva};
+        \end{tikzpicture}
+        \caption{Gli insiemi ricorsivi sono r.e.; l'insieme $K$ \`e r.e.\ ma non
+            ricorsivo.}
+        \label{fig:ric-re}
+    \end{figure}
+
+    L'insieme del disegno \`e
+    \begin{equation*}
+        K = \{x \mid \varphi_x(x)\downarrow\},
+    \end{equation*}
+    dove $\varphi_x$ \`e la funzione calcolata dalla MdT di indice $x$, e $x$ rappresenta
+    numericamente il codice della MdT; la funzione \`e applicata al suo stesso indice, e
+    $\downarrow$ dice che termina.
+
+    \begin{theorem}
+        \label{thm:k-re}
+        $K$ \`e un insieme r.e.\ non ricorsivo.
+    \end{theorem}
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:k-re}]
+        \textsc{$K$ \`e r.e.} Si fornisce la funzione semicaratteristica
+        \begin{equation*}
+            \Psi_K(x) =
+            \begin{cases}
+                1 & \text{se } x \in K, \\
+                \uparrow & \text{altrimenti},
+            \end{cases}
+        \end{equation*}
+        calcolata dal programma seguente.
+        \needspace{11\baselineskip}
+\begin{codice}[Semicaratteristica di K]
+input(x)
+costruisci phi_x
+stop = false
+while not stop do {
+    esegui il prossimo passo di phi_x(x)
+    if phi_x(x) ha terminato then stop = true
+}
+return 1
+\end{codice}
+        \noindent \emph{Costruisci $\varphi_x$} \`e la fattorizzazione di $x$, che
+        restituisce le quintuple della MdT: \`e una procedura effettiva, cio\`e
+        algoritmica e terminante. \emph{Esegui il prossimo passo} vuol dire guardare lo
+        stato corrente $q$ e il simbolo letto $s$, cercare la quintupla che comincia
+        con $\langle q, s \rangle$ e applicarla: si scrive $s'$, si sposta la testina in
+        direzione $m'$ e si passa allo stato $q'$. La descrizione istantanea
+        $(q, v, w, s)$ della macchina simulata, con $v$ e $w$ le parti del nastro a
+        sinistra e a destra della testina, viene cos\`i aggiornata di un passo.
+        \emph{$\varphi_x(x)$ ha terminato} vuol dire che per la coppia
+        $\langle q, s \rangle$ corrente non c'\`e nessuna quintupla. Se $x \in K$, dopo
+        un numero finito di passi la macchina simulata si ferma e si restituisce $1$; se
+        $x \notin K$, il ciclo non termina mai, e anche $\Psi_K(x)$ diverge. Quindi
+        $K \in \mathrm{RE}$.
+
+        \medskip
+        \textsc{$K$ non \`e ricorsivo}. Per assurdo, si suppone $K$ ricorsivo: esiste
+        $f_K$ totale ricorsiva tale che
+        \begin{equation*}
+            f_K(x) =
+            \begin{cases}
+                1 & \text{se } x \in K \equiv x \notin \bar{K}, \\
+                0 & \text{se } x \notin K \equiv x \in \bar{K}.
+            \end{cases}
+        \end{equation*}
+        Allora anche $\bar{K}$ \`e ricorsivo, perch\'e la sua funzione caratteristica \`e
+        \begin{equation*}
+            f_{\bar{K}}(x) =
+            \begin{cases}
+                1 & \text{se } f_K(x) = 0, \\
+                0 & \text{se } f_K(x) = 1,
+            \end{cases}
+        \end{equation*}
+        cio\`e $f_K$ con le risposte scambiate, che \`e totale ricorsiva. Poich\'e
+        $\bar{K}$ \`e ricorsivo, si ottiene che \`e anche r.e., perch\'e
+        $\mathrm{RIC} \subseteq \mathrm{RE}$: esiste $\Psi_{\bar{K}}$ parziale ricorsiva
+        tale che
+        \begin{equation*}
+            \operatorname{dom} \Psi_{\bar{K}} = \{x \mid \Psi_{\bar{K}}(x)\downarrow\}
+            = \bar{K}.
+        \end{equation*}
+        Esiste quindi una MdT che calcola $\Psi_{\bar{K}}$, cio\`e $\exists y_0 \in
+        \mathbb{N}$ tale che $\Psi_{\bar{K}} = \varphi_{y_0}$, con $\varphi_{y_0}$ la
+        funzione calcolata dalla MdT di indice $y_0$. Per la definizione della notazione
+        $W_x = \operatorname{dom} \varphi_x$,
+        \begin{equation*}
+            \bar{K} = \operatorname{dom} \Psi_{\bar{K}} = \operatorname{dom} \varphi_{y_0}
+            = W_{y_0}.
+        \end{equation*}
+        Ci si chiede allora se $y_0 \in \bar{K}$.
+        \begin{itemize}
+            \item Se $y_0 \in \bar{K}$:
+                \begin{equation*}
+                    y_0 \in \bar{K}
+                    \overset{\text{compl.}}{\implies} y_0 \notin K
+                    \overset{\text{def.\ } K}{\implies} \varphi_{y_0}(y_0)\uparrow
+                    \overset{\text{def.\ } W}{\implies} y_0 \notin W_{y_0} = \bar{K}
+                    \quad \lightning
+                \end{equation*}
+            \item Se $y_0 \notin \bar{K}$:
+                \begin{equation*}
+                    y_0 \notin \bar{K}
+                    \overset{\text{compl.}}{\implies} y_0 \in K
+                    \overset{\text{def.\ } K}{\implies} \varphi_{y_0}(y_0)\downarrow
+                    \overset{\text{def.\ } W}{\implies} y_0 \in W_{y_0} = \bar{K}
+                    \quad \lightning
+                \end{equation*}
+        \end{itemize}
+        In entrambi i casi si ottiene un assurdo, quindi $K$ non \`e ricorsivo.
+    \end{proof}
+
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
