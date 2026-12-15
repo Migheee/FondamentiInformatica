@@ -8996,6 +8996,10 @@ G(x)
         \`e totale ricorsiva, cio\`e se esiste un algoritmo che la calcola.
     \end{definition}
 
+    Gli insiemi ricorsivi si dicono anche \emph{decidibili}: la funzione caratteristica
+    totale determina, cio\`e decide, se un elemento appartiene all'insieme o meno. \`E
+    la differenza con gli insiemi r.e., per i quali si pu\`o rispondere solo s\`i.
+
     Un insieme ricorsivo \`e anche r.e.:
     \begin{equation*}
         \mathrm{RIC} \subseteq \mathrm{RE}.
@@ -9076,6 +9080,45 @@ if Psi_notA(x) termina then return 0
         \begin{equation*}
             \Psi_A(x) \parallel \Psi_{\bar{A}}(x).
         \end{equation*}
+        La Figura~\ref{fig:post-parallelo} mostra l'ordine in cui si eseguono i passi.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                passo/.style={->, >={Stealth}, thick},
+                num/.style={font=\small}
+            ]
+                % Colonne delle due macchine
+                \node at (0, 0.7) {$\Psi_A(x)$};
+                \node at (3.6, 0.7) {$\Psi_{\bar{A}}(x)$};
+                \foreach \r in {0, 1, 2, 3} {
+                    \node[stato] (A\r) at (0, -1.3*\r) {};
+                    \node[font=\small] at (-0.9, -1.3*\r) {$\r$};
+                }
+                \foreach \r in {0, 1, 2} {
+                    \node[stato] (B\r) at (3.6, -1.3*\r) {};
+                }
+                % Graffa dei passi
+                \draw[decorate, decoration={brace, amplitude=6pt, mirror}, thick]
+                    (-1.3, 0.15) -- (-1.3, -4.05)
+                    node[midway, left=8pt] {Passi};
+                % Passi, nell'ordine in cui vengono eseguiti
+                \draw[passo] (A0) -- node[num, left] {1} (A1);
+                \draw[passo] (A1) -- node[num, above, sloped] {2} (B0);
+                \draw[passo] (B0) -- node[num, right] {3} (B1);
+                \draw[passo] (B1) -- node[num, above] {4} (A1);
+                \draw[passo] (A1) -- node[num, left] {5} (A2);
+                \draw[passo] (A2) -- node[num, above, sloped] {6} (B1);
+                \draw[passo] (B1) -- node[num, right] {7} (B2);
+                \draw[passo] (B2) -- node[num, above] {8} (A2);
+                \draw[passo] (A2) -- node[num, left] {9} (A3);
+                \node at (2.2, -3.4) {$\cdots$};
+            \end{tikzpicture}
+            \caption{Esecuzione in parallelo di $\Psi_A(x)$ e $\Psi_{\bar{A}}(x)$: i numeri
+                sulle frecce indicano l'ordine in cui si eseguono i passi, alternando un
+                passo di ciascuna macchina.}
+            \label{fig:post-parallelo}
+        \end{figure}
 
         Alternare i passi si pu\`o, perch\'e un'esecuzione \`e una sequenza di passi, ognuno
         dei quali \`e finito. Lo stato della macchina dopo ogni passo \`e la sua descrizione
@@ -9116,6 +9159,42 @@ ripeti:
         ricorsivo.
     \end{proof}
 
+    \begin{esempio}
+        Si consideri l'insieme
+        \begin{equation*}
+            A = \{x \mid \exists y.\; x = y^2 + y + 1\}.
+        \end{equation*}
+        Il programma seguente non dimostra che $A$ \`e ricorsivo:
+\begin{codice}[Primo tentativo]
+input(x)
+y = 0
+while x != y*y + y + 1 do y++
+return y
+\end{codice}
+        \noindent infatti diverge se $\nexists y.\; x = y^2 + y + 1$, cio\`e proprio quando
+        $x \notin A$. Si nota per\`o che la funzione $y^2 + y + 1$ \`e crescente, e che
+        \begin{equation*}
+            y < \underbrace{y^2 + y + 1}_{x}:
+        \end{equation*}
+        se $y$ esiste, allora $y \in [0, x]$. Quindi, se nessun $y \in [0, x]$ va bene,
+        sicuramente non esiste nessun $y$ con $x = y^2 + y + 1$, e basta cercare in un
+        intervallo finito:
+\begin{codice}[Funzione caratteristica di A]
+input(x)
+if x <= 1 then return x
+for y from 1 to x {
+    z = y*y + y + 1
+    if z == x then return 1
+}
+return 0
+\end{codice}
+        \noindent Il primo controllo tratta i casi piccoli: con $x = 0$ si restituisce $0$,
+        perch\'e $0 \notin A$, e con $x = 1$ si restituisce $1$, perch\'e $1 \in A$ con
+        $y = 0$. Il ciclo \`e limitato, quindi il programma termina sempre: implementa la
+        funzione caratteristica totale di $A$, e $A$ \`e ricorsivo.
+    \end{esempio}
+
+    
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
