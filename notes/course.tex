@@ -9408,6 +9408,105 @@ return 1
         In entrambi i casi si ottiene un assurdo, quindi $K$ non \`e ricorsivo.
     \end{proof}
 
+    \section{Teorema di ricorsione di Kleene}
+    \label{sec:kleene}
+    \begin{theorem}[Ricorsione di Kleene]
+        \label{thm:kleene}
+        Sia $t \colon \mathbb{N} \to \mathbb{N}$ totale ricorsiva. Allora esiste
+        $m \in \mathbb{N}$ tale che
+        \begin{equation*}
+            \varphi_m = \varphi_{t(m)}.
+        \end{equation*}
+    \end{theorem}
+
+    Qui $m$ non \`e un punto fisso di $t$ come funzione: un punto fisso di $t$ sarebbe
+    un $m$ con $t(m) = m$. Nei programmi, $x$ di $\varphi_x$ \`e il codice del programma
+    che calcola $\varphi_x$, quindi $t$ \`e un \emph{trasformatore di programmi}: prende
+    il codice $m$ di un programma e restituisce il codice $t(m)$ di un altro programma.
+    Il teorema dice che, dato un trasformatore $t$ di programmi, esiste un programma $m$
+    tale per cui trasformare $m$ in $t(m)$ non cambia la semantica di $m$, ovvero la
+    funzione calcolata. Il codice $t(m)$ pu\`o essere diverso da $m$: cambia la
+    sintassi, non la semantica.
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:kleene}]
+        Sia $z \in \mathbb{N}$ l'indice di una MdT. Si definisce
+        \begin{equation*}
+            \Psi(z, x) =
+            \begin{cases}
+                \varphi_{\varphi_z(z)}(x) & \text{se } \varphi_z(z)\downarrow, \\
+                \uparrow & \text{altrimenti}.
+            \end{cases}
+        \end{equation*}
+        $\Psi(z, x)$ non termina se $\varphi_z(z)\uparrow$, oppure se
+        $\varphi_n(x)\uparrow$ con $n = \varphi_z(z)$.
+
+        $\Psi$ \`e parziale ricorsiva. Il calcolo contiene due esecuzioni di programmi
+        dati come numeri, e per entrambe serve la macchina universale, che qui si
+        indica con $U$: prima si esegue il
+        programma $z$ sull'input $z$, ottenendo $n = \varphi_U(z, z) = \varphi_z(z)$,
+        poi il programma $n$ sull'input $x$, cio\`e $\varphi_U(n, x) = \varphi_n(x)$.
+        Quindi
+        \begin{equation*}
+            \Psi(z, x) = \varphi_U(\varphi_U(z, z), x)
+            = \varphi_U\bigl(\varphi_U(\Pi_1(z, x), \Pi_1(z, x)), \Pi_2(z, x)\bigr)
+        \end{equation*}
+        \`e una composizione di $\varphi_U$, che \`e parziale ricorsiva perch\'e \`e
+        calcolata da una MdT (Teorema~\ref{thm:parziali-mdt}), con le proiezioni. La
+        composizione conserva la divergenza, quindi i casi in cui $\Psi$ non termina
+        vengono da soli.
+
+        Per il teorema SMN (Teorema~\ref{thm:smn}), specializzando $\Psi$ su $z$, con $x$
+        che rimane input, esiste $g$ totale ricorsiva tale che
+        \begin{equation*}
+            \Psi(z, x) = \varphi_{g(z)}(x).
+        \end{equation*}
+        Infatti $\Psi$, essendo parziale ricorsiva, \`e calcolata da un programma con un
+        codice $e$ fissato, e basta porre $g(z) = \text{\textsc{Spec}}(e, z)$: \`e lo
+        specializzatore con il primo argomento bloccato sul codice di $\Psi$, cio\`e con
+        la costante $e$ scritta al suo interno. Quindi $g$ \`e totale ricorsiva, perch\'e
+        \`e la composizione
+        \begin{equation*}
+            g(z) = \text{\textsc{Spec}}(C_e(z), \Pi_1(z)),
+        \end{equation*}
+        dove:
+        \begin{itemize}
+            \item $C_e = \lambda z.\, e$ \`e la funzione costante che vale sempre $e$; \`e
+                primitiva ricorsiva, perch\'e applica il successore $e$ volte a $0$;
+            \item $\Pi_1(z) = z$ \`e la proiezione;
+            \item $\text{\textsc{Spec}}$ \`e totale ricorsiva per il teorema SMN.
+        \end{itemize}
+
+        Sia ora $t \colon \mathbb{N} \to \mathbb{N}$ totale ricorsiva. La composizione di
+        funzioni $t \circ g$ \`e totale ricorsiva, quindi esiste una MdT che calcola
+        $t \circ g$; sia $v$ l'indice di questa MdT. Allora
+        \begin{equation*}
+            \varphi_v = t \circ g.
+        \end{equation*}
+        Si calcola ora $\Psi$ con $z = v$, cio\`e sull'indice della MdT che calcola
+        $t \circ g$:
+        \begin{align*}
+            \varphi_{g(v)}(x) &\overset{\text{SMN}}{=} \Psi(v, x) \\
+            &\overset{\text{def.\ } \Psi}{=}
+            \begin{cases}
+                \varphi_{\varphi_v(v)}(x) & \text{se } \varphi_v(v)\downarrow, \\
+                \uparrow & \text{altrimenti}
+            \end{cases} \\
+            &\overset{\varphi_v = t \circ g}{=}
+            \begin{cases}
+                \varphi_{t(g(v))}(x) & \text{se } \varphi_v(v) = t(g(v))\downarrow, \\
+                \uparrow & \text{altrimenti}
+            \end{cases} \\
+            &\overset{\varphi_v \text{ totale}}{=} \varphi_{t(g(v))}(x).
+        \end{align*}
+        L'ultimo passaggio vale perch\'e $t \circ g$ \`e totale, quindi $\varphi_v(v)$
+        termina sempre e il caso $\uparrow$ non si presenta mai. Ponendo $m = g(v)$ si
+        ottiene
+        \begin{equation*}
+            \varphi_m(x) = \varphi_{t(m)}(x) \quad \text{per ogni } x,
+        \end{equation*}
+        cio\`e $\varphi_m = \varphi_{t(m)}$.
+    \end{proof}
+
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
