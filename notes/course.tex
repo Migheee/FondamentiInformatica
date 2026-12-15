@@ -8985,6 +8985,49 @@ G(x)
     sugli elementi che non sono in $A$, cio\`e $A = \operatorname{dom} \varphi$: $A$ \`e
     r.e.\ per definizione.
 
+    \begin{theorem}[Caratterizzazione degli insiemi r.e.]
+        \label{thm:caratterizzazione-re}
+        Sia $A \subseteq \mathbb{N}$. Le seguenti affermazioni sono equivalenti:
+        \begin{enumerate}
+            \item $A$ \`e r.e., cio\`e $A \in \mathrm{RE}$;
+            \item esiste $\varphi$ parziale ricorsiva tale che
+                $A = \operatorname{range} \varphi$;
+            \item $A = \emptyset$ oppure $A = \operatorname{range} f$, con $f$ totale
+                ricorsiva.
+        \end{enumerate}
+    \end{theorem}
+
+    Il \emph{range} \`e l'insieme degli output. Per $f \colon \mathbb{N} \to \mathbb{N}$
+    totale, con $\operatorname{dom} f = \mathbb{N}$, e per $\varphi \colon \mathbb{N}
+    \to \mathbb{N}$ parziale, con $\operatorname{dom} \varphi \subseteq \mathbb{N}$,
+    \begin{align*}
+        \operatorname{range} f &= \{f(x) \mid x \in \mathbb{N}\} \subseteq \mathbb{N}, \\
+        \operatorname{range} \varphi &= \{\varphi(x) \mid x \in \operatorname{dom}
+            \varphi\} \subseteq \mathbb{N}.
+    \end{align*}
+    Nel punto~3 l'insieme vuoto \`e un caso a parte perch\'e il range di una funzione
+    totale non \`e mai vuoto: per ogni $x \in \mathbb{N}$, $f(x)$ \`e definito e sta nel
+    range. Una funzione parziale
+    invece pu\`o non restituire mai niente, e per questo nel punto~2 il caso
+    $A = \emptyset$ non va separato. Se $A = \operatorname{range} f$ con $f$ totale, la
+    lista $f(0), f(1), f(2), \dots$ elenca tutti gli elementi di $A$, eventualmente con
+    ripetizioni: \`e il motivo del nome \emph{ricorsivamente enumerabile}.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->, thick] (0, 0) -- (7, 0) node[right] {$x$};
+            \draw[->, thick] (0, 0) -- (0, 3) node[above] {$y$};
+            \draw[thick, blue!80!black] (0, 0.6) .. controls (0.8, 1.6) and (1.4, 1.4)
+                .. (2, 1.2) .. controls (2.8, 1) and (3.2, 2.6) .. (3.8, 2.4)
+                .. controls (4.4, 2.2) and (4.6, 0.4) .. (5.2, 0.5)
+                .. controls (5.8, 0.6) and (6.2, 1.4) .. (6.6, 1.6);
+        \end{tikzpicture}
+        \caption{Gli output di una funzione totale possono salire e scendere: un valore
+            pu\`o comparire per un input grande, dopo valori pi\`u grandi.}
+        \label{fig:range-non-monotono}
+    \end{figure}
+
     \section{Insiemi ricorsivi}
     \label{sec:insiemi-ricorsivi}
     \begin{definition}[Insieme ricorsivo]
@@ -9013,6 +9056,43 @@ G(x)
     la funzione semicaratteristica $\Psi_A$: la guardia si controlla sempre in tempo
     finito, perch\'e $f_A$ termina su ogni input, quindi $\Psi_A$ \`e parziale ricorsiva
     e $A = \operatorname{dom} \Psi_A$ \`e r.e.
+
+    \begin{theorem}[Caratterizzazione degli insiemi ricorsivi]
+        \label{thm:caratterizzazione-ric}
+        Sia $A \subseteq \mathbb{N}$. Le seguenti affermazioni sono equivalenti:
+        \begin{enumerate}
+            \item $A$ \`e ricorsivo;
+            \item $A = \emptyset$ oppure $A = \operatorname{range} f$, con $f$ totale
+                ricorsiva non decrescente.
+        \end{enumerate}
+    \end{theorem}
+
+    \emph{Non decrescente} vuol dire $f(x) \leq f(x + 1)$: la funzione non scende mai,
+    ma pu\`o restare ferma, come nei tratti piatti della
+    Figura~\ref{fig:non-decrescente}. Rispetto a ``strettamente crescente'' questa
+    condizione copre anche gli insiemi finiti: per esempio $A = \{3, 5\}$ \`e il range
+    di $3, 5, 5, 5, \dots$ Il verso conta: su $\mathbb{N}$, una volta raggiunto $0$ non
+    si pu\`o scendere oltre, quindi una funzione che non sale mai prima o poi diventa
+    costante, e il suo range \`e finito.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->, thick] (0, 0) -- (7, 0) node[right] {$x$};
+            \draw[->, thick] (0, 0) -- (0, 3.2) node[above] {$y$};
+            \draw[thick, blue!80!black] (0, 0) .. controls (0.4, 0.6) and (0.8, 0.8)
+                .. (1.4, 0.8) -- (2.2, 0.8) .. controls (2.8, 0.8) and (3, 1.4)
+                .. (3.6, 1.6) .. controls (4, 1.8) and (4.2, 1.8) .. (4.8, 1.8)
+                -- (5.6, 1.8) .. controls (6.1, 1.8) and (6.4, 2.4) .. (6.8, 3);
+        \end{tikzpicture}
+        \caption{Una funzione non decrescente: non scende mai, ma pu\`o restare ferma.}
+        \label{fig:non-decrescente}
+    \end{figure}
+
+    Per esempio, i quadrati perfetti sono il range di $f(x) = x^2$, che \`e non
+    decrescente, quindi sono un insieme ricorsivo. Per decidere se $x$ \`e un quadrato
+    si cerca $y$ con $y^2 = x$, come per $\sqrt{x}$, e basta cercare tra gli
+    $y \leq x$: oltre, $y^2$ supera $x$, e la funzione non scende pi\`u.
 
     \begin{theorem}[Teorema di Post]
         \label{thm:post}
@@ -9267,19 +9347,10 @@ while not stop do {
 }
 return 1
 \end{codice}
-        \noindent \emph{Costruisci $\varphi_x$} \`e la fattorizzazione di $x$, che
-        restituisce le quintuple della MdT: \`e una procedura effettiva, cio\`e
-        algoritmica e terminante. \emph{Esegui il prossimo passo} vuol dire guardare lo
-        stato corrente $q$ e il simbolo letto $s$, cercare la quintupla che comincia
-        con $\langle q, s \rangle$ e applicarla: si scrive $s'$, si sposta la testina in
-        direzione $m'$ e si passa allo stato $q'$. La descrizione istantanea
-        $(q, v, w, s)$ della macchina simulata, con $v$ e $w$ le parti del nastro a
-        sinistra e a destra della testina, viene cos\`i aggiornata di un passo.
-        \emph{$\varphi_x(x)$ ha terminato} vuol dire che per la coppia
-        $\langle q, s \rangle$ corrente non c'\`e nessuna quintupla. Se $x \in K$, dopo
-        un numero finito di passi la macchina simulata si ferma e si restituisce $1$; se
-        $x \notin K$, il ciclo non termina mai, e anche $\Psi_K(x)$ diverge. Quindi
-        $K \in \mathrm{RE}$.
+        \noindent \emph{Costruisci $\varphi_x$} \`e la fattorizzazione di $x$, che d\`a le
+        quintuple della MdT; ogni passo applica la quintupla che comincia con lo stato
+        corrente e il simbolo letto. Se $x \in K$ la simulazione si ferma e si
+        restituisce $1$, altrimenti diverge: $K \in \mathrm{RE}$.
 
         \medskip
         \textsc{$K$ non \`e ricorsivo}. Per assurdo, si suppone $K$ ricorsivo: esiste
