@@ -9507,6 +9507,52 @@ return 1
         cio\`e $\varphi_m = \varphi_{t(m)}$.
     \end{proof}
 
+    \section{Teorema di Rice e propriet\`a}
+    \label{sec:rice}
+    Una \emph{propriet\`a} di MdT \`e un sottoinsieme delle MdT: l'insieme delle MdT che
+    soddisfano la propriet\`a di interesse. \`E lo stesso modo in cui una propriet\`a dei
+    numeri si identifica con l'insieme dei numeri che la soddisfano: per esempio la
+    propriet\`a ``$n$ \`e pari'' \`e
+    \begin{equation*}
+        \Pi = \{n \mid n \bmod 2 = 0\}.
+    \end{equation*}
+    Con l'aritmetizzazione, le MdT diventano numeri, e le propriet\`a di MdT diventano
+    insiemi in $\mathbb{N}$:
+    \begin{equation*}
+        \Pi = \{m \in \mathbb{N} \mid \text{la MdT di indice $m$ gode della propriet\`a
+            $\Pi$}\} \subseteq \mathbb{N}.
+    \end{equation*}
+    In particolare:
+    \begin{align*}
+        &\emptyset \subseteq \mathbb{N} \rightarrowtail \text{ non essere un programma/MdT}\\
+        &\mathbb{N} \subseteq \mathbb{N} \rightarrowtail \text{ essere un programma/MdT}
+    \end{align*}
+    L'insieme delle possibili propriet\`a di MdT $\equiv \mathcal{P}(\mathbb{N})$, che non 
+    \`e numerabile per il Teorema di Cantor \ref{thm:cantor}.
+    Si ricordi che per ogni MdT si individuano le due seguente componenti:
+    \begin{itemize}
+        \item Codice (sintassi) $x \in \mathbb{N}$
+        \item Funzione Calcolabile (semantica) $\varphi_x$.
+    \end{itemize}
+    Quindi una propriet\`a pu\`o riguardare $\underbrace{\text{sintassi}}_{\text{ finita }
+    \implies \text{ propriet\`a sulla sintassi sono ricorsive }}$ e semantica.
+    
+    \section{Propriet\`a Estensionali}
+    \begin{definition}[Propriet\`a Estensionale]
+        Una propriet\`a estensionale riguarda la semantica, ossia esclusivamente ci\`o che 
+        fa il programma.
+    \end{definition}
+    Una propriet\`a $\Pi \subseteq \mathbb{N}$ \`e estensionale se e solo se:
+    \[
+        \forall x,y \in \mathbb{N} x \in \Pi \land \varphi_x = \varphi_y \implies y \in \Pi
+    \]
+
+    \[
+        \Pi = \emptyset \subseteq \mathbb{N} \equiv \text{ non essere una MdT \`e 
+        estensionale} 
+        \underbrace{x \in \emptyset}_{\text{ falso} \text{ quindi l'implicazione \`e vera} 
+        }
+    \]
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
@@ -11962,4 +12008,133 @@ return 1
     dove ogni volta le $S$ rimaste diventano $\varepsilon$. La seconda derivazione segue
     l'automa: dopo $ab$ si torna in parit\`a, e il resto $ba$ \`e un'altra stringa
     bilanciata, generata dalla seconda $S$.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^i 1^j 0^{i + j} \mid i, j \geq 0\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 0S0 \mid A, \qquad A \to 1A0 \mid \varepsilon.
+    \end{equation*}
+    $S$ aggiunge uno $0$ per lato, poi $A$ aggiunge un $1$ a sinistra per ogni $0$ a
+    destra. Una volta passati ad $A$ non si torna pi\`u a $S$, quindi gli $0$ esterni
+    vengono generati tutti prima. Per dimostrare che $\mathcal{L}(\mathcal{G}) =
+    \mathcal{L}$ servono due induzioni, una sulla lunghezza di $x$ e una sulla lunghezza
+    della derivazione:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_n x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow A \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq n$ e sia $x = 0^i 1^j 0^{i + j}$
+    con $|x| = n + 1$. Poich\'e $|x| > 0$, almeno uno tra $i$ e $j$ non \`e $0$.
+    \begin{itemize}
+        \item Se $j \geq 1$, si toglie una coppia dal centro: $x' = 0^i 1^{j - 1}
+            0^{i + j - 1} \in \mathcal{L}$ e $|x'| < |x|$, quindi per ipotesi induttiva
+            $S \overset{\mathcal{G}}{\Rightarrow}_* x'$. L'ultima produzione applicata \`e per forza
+            $A \to \varepsilon$, l'unica che elimina la variabile:
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* 0^i 1^{j - 1} A\, 0^{j - 1} 0^i \Rightarrow x'.
+            \end{equation*}
+            Applicando prima $A \to 1A0$ si ottiene
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* 0^i 1^{j - 1} A\, 0^{j - 1} 0^i
+                \Rightarrow 0^i 1^{j - 1}\, 1A0\, 0^{j - 1} 0^i
+                \Rightarrow 0^i 1^j 0^j 0^i = x.
+            \end{equation*}
+        \item Se $j = 0$, allora $i \geq 1$ e $x = 0^{2i}$. Non ci sono $1$ da togliere,
+            quindi si toglie uno $0$ per lato: $x' = 0^{2(i - 1)} \in \mathcal{L}$. Per
+            ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, e poich\'e $x'$ non contiene $1$ la
+            derivazione finisce con $S \to A$ e $A \to \varepsilon$. Applicando prima
+            $S \to 0S0$ si ottiene
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* 0^{i - 1} S\, 0^{i - 1} \Rightarrow 0^i S\, 0^i
+                \Rightarrow 0^i A\, 0^i \Rightarrow 0^{2i} = x.
+            \end{equation*}
+    \end{itemize}
+
+    \textsc{Punto (b)}. Da $S$ si passa ad $A$, quindi serve prima sapere che cosa genera
+    $A$: se $A \overset{\mathcal{G}}{\Rightarrow}_n x$, con $x \in \{0, 1\}^*$, allora $x = 1^j 0^j$ per qualche
+    $j \geq 0$. Si procede per induzione su $n$. Se $n = 1$, l'unica derivazione \`e
+    $A \Rightarrow \varepsilon = 1^0 0^0$. Se la derivazione \`e lunga $n + 1 \geq 2$, il
+    primo passo non pu\`o essere $A \to \varepsilon$, che la chiuderebbe subito, quindi
+    \`e $A \to 1A0$: allora $x = 1z0$ con $A \overset{\mathcal{G}}{\Rightarrow}_n z$, per ipotesi induttiva
+    $z = 1^j 0^j$, e $x = 1^{j + 1} 0^{j + 1}$.
+
+    Si dimostra ora la tesi per $S$, per induzione su $n$. \textsc{Base}: nessuna
+    produzione di $S$ d\`a subito una stringa di terminali, quindi la derivazione pi\`u
+    corta ha lunghezza $n = 2$, ed \`e $S \Rightarrow A \Rightarrow \varepsilon \in
+    \mathcal{L}$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $n$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{n + 1} x$. Il primo passo \`e uno dei due seguenti.
+    \begin{itemize}
+        \item $S \to 0S0$: allora $x = 0z0$ con $S \overset{\mathcal{G}}{\Rightarrow}_n z$. Per ipotesi induttiva
+            $z = 0^i 1^j 0^{i + j}$, quindi $x = 0^{i + 1} 1^j 0^{(i + 1) + j} \in
+            \mathcal{L}$.
+        \item $S \to A$: allora $A \overset{\mathcal{G}}{\Rightarrow}_n x$. L'ipotesi induttiva riguarda solo $S$, ma
+            per quanto visto su $A$ si ha $x = 1^j 0^j = 0^0 1^j 0^{0 + j} \in
+            \mathcal{L}$.
+    \end{itemize}
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^i 1^j \mid i, j \in \mathbb{N},\; i < j\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 0S1 \mid S1 \mid 1.
+    \end{equation*}
+    $S \to 0S1$ aggiunge uno $0$ e un $1$ insieme, $S \to S1$ aggiunge gli $1$ in pi\`u, e
+    $S \to 1$ garantisce che di $1$ in pi\`u ce ne sia almeno uno. Si dimostrano le due
+    inclusioni, guardando in entrambe la prima produzione applicata.
+
+    \textsc{Prima inclusione}: se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$, per induzione su
+    $|x|$. \textsc{Base}: la stringa pi\`u corta di $\mathcal{L}$ \`e $x = 1$, e
+    $S \Rightarrow 1$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq n$ e sia $x = 0^i 1^j$, con
+    $i < j$ e $|x| = n + 1 \geq 2$.
+    \begin{itemize}
+        \item Se $i \geq 1$, allora $x = 0x'1$ con $x' = 0^{i - 1} 1^{j - 1}$. Poich\'e
+            $i - 1 < j - 1$ si ha $x' \in \mathcal{L}$, e $|x'| < |x|$. Per ipotesi
+            induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+            \begin{equation*}
+                S \Rightarrow 0S1 \overset{\mathcal{G}}{\Rightarrow}_* 0x'1 = x.
+            \end{equation*}
+        \item Se $i = 0$, allora $x = 1^j$ con $j \geq 2$, e $x = x'1$ con
+            $x' = 1^{j - 1}$. Poich\'e $0 < j - 1$ si ha $x' \in \mathcal{L}$, e
+            $|x'| < |x|$. Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+            \begin{equation*}
+                S \Rightarrow S1 \overset{\mathcal{G}}{\Rightarrow}_* x'1 = x.
+            \end{equation*}
+    \end{itemize}
+
+    \textsc{Seconda inclusione}: se $S \overset{\mathcal{G}}{\Rightarrow}_n x$, con $x \in \{0, 1\}^*$, allora
+    $x \in \mathcal{L}$, per induzione su $n$. \textsc{Base}: se $n = 1$, l'unica
+    derivazione \`e $S \Rightarrow 1 = 0^0 1^1 \in \mathcal{L}$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $n$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{n + 1} x$. La derivazione contiene almeno due produzioni, quindi la prima
+    non pu\`o essere $S \to 1$, che la chiuderebbe subito, ed \`e una delle altre due.
+    \begin{itemize}
+        \item $S \to 0S1$: allora $x = 0w1$ con $S \overset{\mathcal{G}}{\Rightarrow}_n w$. Per ipotesi induttiva
+            $w = 0^i 1^j$ con $i < j$, quindi $x = 0^{i + 1} 1^{j + 1}$ con
+            $i + 1 < j + 1$, e $x \in \mathcal{L}$.
+        \item $S \to S1$: allora $x = w1$ con $S \overset{\mathcal{G}}{\Rightarrow}_n w$. Per ipotesi induttiva
+            $w = 0^i 1^j$ con $i < j$, quindi $x = 0^i 1^{j + 1}$ con $i < j + 1$, e
+            $x \in \mathcal{L}$.
+    \end{itemize}
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
 \end{document}
