@@ -12137,4 +12137,166 @@ return 1
             $x \in \mathcal{L}$.
     \end{itemize}
     Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^m c^h \mid n - m \leq h\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. La condizione si riscrive come $n \leq m + h$: ogni $a$ deve avere
+    una compagna, che pu\`o essere una $b$ o una $c$, mentre $b$ e $c$ possono comparire
+    anche da sole. Si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to aSc \mid Sc \mid B, \qquad B \to aBb \mid Bb \mid \varepsilon.
+    \end{equation*}
+    $S$ aggiunge le $c$, che stanno pi\`u all'esterno, e $B$ le $b$. Una volta passati a
+    $B$ non si torna pi\`u a $S$, quindi le $b$ finiscono tutte prima delle $c$. Si
+    dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b, c\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow B \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia $x = a^n b^m c^h$, con
+    $n \leq m + h$ e $|x| = k + 1$. In ogni caso si toglie da $x$ quello che una produzione
+    aggiunge, in modo da ottenere una stringa $x'$ pi\`u corta che sta ancora in
+    $\mathcal{L}$.
+    \begin{itemize}
+        \item Se $n \geq 1$ e $h \geq 1$, con $m$ qualsiasi, sia
+            $x' = a^{n - 1} b^m c^{h - 1}$. Poich\'e $n - 1 \leq m + h - 1$ si ha
+            $x' \in \mathcal{L}$. Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+            \begin{equation*}
+                S \Rightarrow aSc \overset{\mathcal{G}}{\Rightarrow}_* a x' c = x.
+            \end{equation*}
+        \item Se $n = 0$ e $h \geq 1$, con $m$ qualsiasi, sia $x' = b^m c^{h - 1}$.
+            Poich\'e $0 \leq m + h - 1$ si ha $x' \in \mathcal{L}$. Per ipotesi induttiva
+            $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+            \begin{equation*}
+                S \Rightarrow Sc \overset{\mathcal{G}}{\Rightarrow}_* x' c = x.
+            \end{equation*}
+        \item Se $h = 0$, allora $x = a^n b^m$ con $n \leq m$, e $m \geq 1$ perch\'e
+            $x \neq \varepsilon$. Le $b$ le aggiunge solo $B$, quindi si modifica la fine
+            della derivazione di $x'$, che termina per forza con $B \to \varepsilon$,
+            l'unica produzione che elimina la variabile.
+            \begin{itemize}
+                \item Se $n < m$, sia $x' = a^n b^{m - 1}$. Poich\'e $n \leq m - 1$ si ha
+                    $x' \in \mathcal{L}$, e per ipotesi induttiva
+                    $S \overset{\mathcal{G}}{\Rightarrow}_* a^n B\, b^{m - 1} \Rightarrow x'$. Applicando prima $B \to Bb$ si
+                    ottiene
+                    \begin{equation*}
+                        S \overset{\mathcal{G}}{\Rightarrow}_* a^n B\, b^{m - 1} \Rightarrow a^n\, Bb\, b^{m - 1}
+                        \Rightarrow a^n b^m = x.
+                    \end{equation*}
+                \item Se $n = m$, togliere solo una $b$ porterebbe fuori da $\mathcal{L}$,
+                    quindi si toglie anche una $a$: $x' = a^{n - 1} b^{m - 1}$. Poich\'e
+                    $n - 1 \leq m - 1$ si ha $x' \in \mathcal{L}$, e per ipotesi induttiva
+                    $S \overset{\mathcal{G}}{\Rightarrow}_* a^{n - 1} B\, b^{m - 1} \Rightarrow x'$. Applicando prima
+                    $B \to aBb$ si ottiene
+                    \begin{equation*}
+                        S \overset{\mathcal{G}}{\Rightarrow}_* a^{n - 1} B\, b^{m - 1}
+                        \Rightarrow a^{n - 1}\, aBb\, b^{m - 1}
+                        \Rightarrow a^n b^m = x.
+                    \end{equation*}
+            \end{itemize}
+    \end{itemize}
+
+    \textsc{Punto (b)}. Da $S$ si passa a $B$, quindi serve prima sapere che cosa genera
+    $B$: se $B \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b, c\}^*$, allora $x = a^n b^m$ con $n \leq m$. Si
+    procede per induzione su $k$. Se $k = 1$, l'unica derivazione \`e
+    $B \Rightarrow \varepsilon = a^0 b^0$. Se la derivazione \`e lunga $k + 1 \geq 2$, la
+    prima produzione non pu\`o essere $B \to \varepsilon$, che la chiuderebbe subito, ed
+    \`e una delle altre due.
+    \begin{itemize}
+        \item $B \to aBb$: allora $x = awb$ con $B \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m$ con $n \leq m$, quindi $x = a^{n + 1} b^{m + 1}$ con
+            $n + 1 \leq m + 1$.
+        \item $B \to Bb$: allora $x = wb$ con $B \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m$ con $n \leq m$, quindi $x = a^n b^{m + 1}$ con $n \leq m + 1$.
+    \end{itemize}
+
+    Si dimostra ora la tesi per $S$, per induzione su $k$. \textsc{Base}: la derivazione
+    pi\`u corta ha lunghezza $k = 2$, ed \`e
+    $S \Rightarrow B \Rightarrow \varepsilon \in \mathcal{L}$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{k + 1} x$. La prima produzione \`e una delle tre seguenti.
+    \begin{itemize}
+        \item $S \to aSc$: allora $x = awc$ con $S \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m c^h$ con $n \leq m + h$, quindi $x = a^{n + 1} b^m c^{h + 1}$ con
+            $n + 1 \leq m + h + 1$, e $x \in \mathcal{L}$.
+        \item $S \to Sc$: allora $x = wc$ con $S \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m c^h$ con $n \leq m + h$, quindi $x = a^n b^m c^{h + 1}$ con
+            $n \leq m + h + 1$, e $x \in \mathcal{L}$.
+        \item $S \to B$: allora $B \overset{\mathcal{G}}{\Rightarrow}_k x$. L'ipotesi induttiva riguarda solo $S$, ma per
+            quanto dimostrato su $B$ si ha $x = a^n b^m$ con $n \leq m$, quindi
+            $x \in \mathcal{L}$, con $h = 0$.
+    \end{itemize}
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{x \in \{0, 1\}^* \mid |x|_0 = |x|_1\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Le lettere non hanno un ordine fisso, quindi ogni volta che si
+    aggiunge uno $0$ si aggiunge anche un $1$, nei due ordini possibili. Si considera la
+    grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to S0S1S \mid S1S0S \mid \varepsilon.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia $x \in \mathcal{L}$ con
+    $|x| = k + 1$. Poich\'e $x \neq \varepsilon$ e $|x|_0 = |x|_1$, in $x$ ci sono sia $0$
+    sia $1$, quindi c'\`e un punto in cui la lettera cambia: $x$ contiene $01$ oppure $10$.
+    Sia $x = v\,01\,w$; con $10$ la dimostrazione \`e analoga. Si toglie $01$ e si ottiene
+    $x' = vw$, con
+    \begin{equation*}
+        |x'|_0 = |x|_0 - 1 = |x|_1 - 1 = |x'|_1,
+    \end{equation*}
+    quindi $x' \in \mathcal{L}$ e $|x'| < |x|$. Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$.
+
+    Le produzioni $S \to S0S1S$ e $S \to S1S0S$ mettono una $S$ prima, dopo e tra le
+    lettere, quindi ce n'\`e una anche tra $v$ e $w$. Ogni $S$ si sviluppa
+    indipendentemente dalle altre, perci\`o si pu\`o rimandare l'applicazione di
+    $S \to \varepsilon$ a quella $S$ e fermarsi a $vSw$. Applicando invece $S \to S0S1S$, e
+    poi $S \to \varepsilon$ alle tre $S$ che restano, si ottiene
+    \begin{equation*}
+        S \overset{\mathcal{G}}{\Rightarrow}_* vSw \Rightarrow v\,S0S1S\,w \overset{\mathcal{G}}{\Rightarrow}_* v\,01\,w = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}$ perch\'e
+    $|\varepsilon|_0 = |\varepsilon|_1 = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{k + 1} x$. La derivazione contiene almeno due produzioni, quindi la prima
+    non pu\`o essere $S \to \varepsilon$. Sia $S \to S0S1S$; con $S \to S1S0S$ la
+    dimostrazione \`e analoga. Le tre $S$ si sviluppano indipendentemente, quindi
+    \begin{equation*}
+        x = x_1\, 0\, x_2\, 1\, x_3,
+        \qquad\qquad
+        S \overset{\mathcal{G}}{\Rightarrow}_{k_i} x_i \quad \text{per } i = 1, 2, 3,
+    \end{equation*}
+    con $k_1 + k_2 + k_3 = k$. Ogni $k_i$ \`e al pi\`u $k$, e per ipotesi induttiva
+    $|x_i|_0 = |x_i|_1$. Allora
+    \begin{equation*}
+        |x|_0 = |x_1|_0 + |x_2|_0 + |x_3|_0 + 1 = |x_1|_1 + |x_2|_1 + |x_3|_1 + 1 = |x|_1,
+    \end{equation*}
+    cio\`e $x \in \mathcal{L}$. Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e
+    $\mathcal{L}$ \`e CF.
 \end{document}
