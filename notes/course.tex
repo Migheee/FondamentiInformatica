@@ -9580,6 +9580,66 @@ return 1
     funzione, $\varphi_y = \varphi_x$, ma supera le $1000$ triple. Allora $y \notin \Pi$,
     quindi l'implicazione della definizione \`e falsa.
 
+    Ci si pu\`o chiedere se $K = \{x \mid \varphi_x(x)\downarrow\}$ sia estensionale. Siano
+    $x \in K$ e $\varphi_x = \varphi_y$. Allora
+    \begin{equation*}
+        x \in K \implies \varphi_x(x)\downarrow \implies \varphi_y(x)\downarrow,
+    \end{equation*}
+    ma per avere $y \in K$ serve $\varphi_y(y)\downarrow$, e dalle ipotesi non si sa nulla
+    sul fatto che $\varphi_y$ termini sul proprio codice $y$.
+
+    \begin{theorem}[di Rice]
+        \label{thm:rice}
+        Sia $\Pi \subseteq \mathbb{N}$ una propriet\`a estensionale. Allora $\Pi$ \`e
+        ricorsivo se e solo se $\Pi$ \`e banale, cio\`e $\Pi = \emptyset$ oppure
+        $\Pi = \mathbb{N}$.
+    \end{theorem}
+
+    \begin{proof}[Dimostrazione del Teorema~\ref{thm:rice}]
+        ($\Leftarrow$) Se $\Pi = \emptyset$ la funzione caratteristica \`e
+        $\lambda x.\, 0$, se $\Pi = \mathbb{N}$ \`e $\lambda x.\, 1$. Sono funzioni
+        costanti, quindi totali ricorsive, e $\Pi$ \`e ricorsivo.
+
+        ($\Rightarrow$) Sia $\Pi$ ricorsivo: la sua funzione caratteristica
+        \begin{equation*}
+            g(x) =
+            \begin{cases}
+                1 & \text{se } x \in \Pi, \\
+                0 & \text{se } x \notin \Pi
+            \end{cases}
+        \end{equation*}
+        \`e totale ricorsiva. Per assurdo si suppone $\Pi$ non banale, quindi esistono
+        $a \in \Pi$, perch\'e $\Pi \neq \emptyset$, e $b \notin \Pi$, perch\'e
+        $\Pi \neq \mathbb{N}$. Si definisce $h \colon \mathbb{N} \to \mathbb{N}$ come
+        \begin{equation*}
+            h(x) =
+            \begin{cases}
+                a & \text{se } g(x) = 0, \\
+                b & \text{se } g(x) = 1.
+            \end{cases}
+        \end{equation*}
+        $h$ \`e totale ricorsiva, perch\'e \`e definita per casi a partire da $g$, e manda
+        gli elementi di $\Pi$ fuori da $\Pi$ e quelli fuori da $\Pi$ dentro: $h(x) \in \Pi$
+        se e solo se $x \notin \Pi$. Per il Teorema~\ref{thm:kleene} di Kleene esiste
+        $m_0$ tale che
+        \begin{equation*}
+            \varphi_{m_0} = \varphi_{h(m_0)}.
+        \end{equation*}
+        Ci si chiede se $m_0 \in \Pi$.
+        \begin{itemize}
+            \item Se $m_0 \in \Pi$, poich\'e $\varphi_{m_0} = \varphi_{h(m_0)}$ e $\Pi$ \`e
+                estensionale, si ha $h(m_0) \in \Pi$. Ma $g(m_0) = 1$, quindi
+                $h(m_0) = b \notin \Pi$. $\lightning$
+            \item Se $m_0 \notin \Pi$, allora $h(m_0) \notin \Pi$: se fosse
+                $h(m_0) \in \Pi$, per l'estensionalit\`a applicata a
+                $\varphi_{h(m_0)} = \varphi_{m_0}$ si avrebbe $m_0 \in \Pi$. Ma
+                $g(m_0) = 0$, quindi $h(m_0) = a \in \Pi$. $\lightning$
+        \end{itemize}
+        In entrambi i casi si ha un assurdo, quindi $a$ e $b$ non possono esistere
+        entrambi: $\Pi = \emptyset$, se non esiste $a$, oppure $\Pi = \mathbb{N}$, se
+        non esiste $b$.
+    \end{proof}
+
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
