@@ -9522,37 +9522,64 @@ return 1
         \Pi = \{m \in \mathbb{N} \mid \text{la MdT di indice $m$ gode della propriet\`a
             $\Pi$}\} \subseteq \mathbb{N}.
     \end{equation*}
-    In particolare:
-    \begin{align*}
-        &\emptyset \subseteq \mathbb{N} \rightarrowtail \text{ non essere un programma/MdT}\\
-        &\mathbb{N} \subseteq \mathbb{N} \rightarrowtail \text{ essere un programma/MdT}
-    \end{align*}
-    L'insieme delle possibili propriet\`a di MdT $\equiv \mathcal{P}(\mathbb{N})$, che non 
-    \`e numerabile per il Teorema di Cantor \ref{thm:cantor}.
-    Si ricordi che per ogni MdT si individuano le due seguente componenti:
+    In particolare, i due casi estremi sono:
     \begin{itemize}
-        \item Codice (sintassi) $x \in \mathbb{N}$
-        \item Funzione Calcolabile (semantica) $\varphi_x$.
+        \item $\Pi = \emptyset$, che corrisponde a non essere un programma;
+        \item $\Pi = \mathbb{N}$, che corrisponde a essere un programma.
     \end{itemize}
-    Quindi una propriet\`a pu\`o riguardare $\underbrace{\text{sintassi}}_{\text{ finita }
-    \implies \text{ propriet\`a sulla sintassi sono ricorsive }}$ e semantica.
-    
-    \section{Propriet\`a Estensionali}
-    \begin{definition}[Propriet\`a Estensionale]
-        Una propriet\`a estensionale riguarda la semantica, ossia esclusivamente ci\`o che 
+    L'insieme di tutte le possibili propriet\`a di MdT \`e quindi
+    $\mathcal{P}(\mathbb{N})$, che non \`e numerabile per il Teorema~\ref{thm:cantor} di
+    Cantor.
+
+    Per ogni MdT si individuano due componenti:
+    \begin{itemize}
+        \item il codice, cio\`e la sintassi, $x \in \mathbb{N}$;
+        \item la funzione calcolata, cio\`e la semantica, $\varphi_x$.
+    \end{itemize}
+    Una propriet\`a pu\`o quindi riguardare la sintassi oppure la semantica. Il codice \`e
+    finito, quindi le propriet\`a che riguardano solo la sintassi sono ricorsive.
+
+    \section{Propriet\`a estensionali}
+    \begin{definition}[Propriet\`a estensionale]
+        Una propriet\`a estensionale riguarda la semantica, ossia esclusivamente ci\`o che
         fa il programma.
     \end{definition}
-    Una propriet\`a $\Pi \subseteq \mathbb{N}$ \`e estensionale se e solo se:
-    \[
-        \forall x,y \in \mathbb{N} x \in \Pi \land \varphi_x = \varphi_y \implies y \in \Pi
-    \]
+    Formalmente, una propriet\`a $\Pi \subseteq \mathbb{N}$ \`e estensionale se e solo se
+    \begin{equation*}
+        \forall x, y \in \mathbb{N}.\;
+        \bigl(x \in \Pi \land \varphi_x = \varphi_y \implies y \in \Pi\bigr).
+    \end{equation*}
+    Per esempio, le due propriet\`a estreme sono estensionali, per motivi opposti:
+    \begin{itemize}
+        \item $\Pi = \emptyset$, cio\`e non essere una MdT: per ogni $x$ l'ipotesi
+            $x \in \emptyset$ \`e falsa, quindi l'implicazione \`e sempre vera;
+        \item $\Pi = \mathbb{N}$, cio\`e essere una MdT: per ogni $y$ la conclusione
+            $y \in \mathbb{N}$ \`e vera, quindi l'implicazione \`e sempre vera.
+    \end{itemize}
+    Anche la propriet\`a di calcolare la funzione identit\`a,
+    \begin{equation*}
+        \Pi = \{i \mid \varphi_i \text{ \`e la funzione identit\`a}\}
+        = \{i \mid \varphi_i = \lambda z.\, z\},
+    \end{equation*}
+    \`e estensionale. Siano $x, y \in \mathbb{N}$ con $x \in \Pi$ e
+    $\varphi_x = \varphi_y$. Per definizione di $\Pi$ si ha $\varphi_x = \lambda z.\, z$, e
+    per la transitivit\`a dell'uguaglianza
+    \begin{equation*}
+        \varphi_y = \varphi_x = \lambda z.\, z,
+    \end{equation*}
+    quindi $y \in \Pi$, di nuovo per definizione di $\Pi$.
 
-    \[
-        \Pi = \emptyset \subseteq \mathbb{N} \equiv \text{ non essere una MdT \`e 
-        estensionale} 
-        \underbrace{x \in \emptyset}_{\text{ falso} \text{ quindi l'implicazione \`e vera} 
-        }
-    \]
+    Una propriet\`a che dipende dal programma, e non solo da ci\`o che calcola, invece non
+    \`e estensionale. Per esempio
+    \begin{equation*}
+        \Pi = \{i \mid \text{la MdT di indice $i$ ha meno di $1000$ triple}\}
+    \end{equation*}
+    non \`e estensionale. Sia $x \in \Pi$: la MdT di indice $x$ ha meno di $1000$ triple
+    nella matrice di transizione. Aggiungendo opportune istruzioni che non fanno nulla
+    (\emph{no-operation}) si costruisce una MdT di indice $y$ che calcola la stessa
+    funzione, $\varphi_y = \varphi_x$, ma supera le $1000$ triple. Allora $y \notin \Pi$,
+    quindi l'implicazione della definizione \`e falsa.
+
     %TEORICA%
     \chapter{Esercizi}
     \section{Linguaggi regolari}
@@ -12299,4 +12326,34 @@ return 1
     \end{equation*}
     cio\`e $x \in \mathcal{L}$. Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e
     $\mathcal{L}$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^{3n} 0^m 1^m \mid n, m \in \mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Gli esponenti $n$ e $m$ sono indipendenti, quindi $\mathcal{L}$
+    \`e la concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L} = \mathcal{L}_1 \cdot \mathcal{L}_2,
+        \qquad
+        \mathcal{L}_1 = \{0^{3n} \mid n \in \mathbb{N}\},
+        \qquad
+        \mathcal{L}_2 = \{0^m 1^m \mid m \in \mathbb{N}\}.
+    \end{equation*}
+    \begin{itemize}
+        \item $\mathcal{L}_1$ \`e descritto dall'espressione regolare $(000)^*$, quindi \`e
+            regolare, e i linguaggi regolari sono anche CF.
+        \item $\mathcal{L}_2$ \`e CF: \`e generato dalla grammatica con produzioni
+            $S \to 0S1 \mid \varepsilon$, come dimostrato nella
+            Sezione~\ref{sec:dimostrare-cf}.
+    \end{itemize}
+    I linguaggi CF sono chiusi rispetto alla concatenazione
+    (Teorema~\ref{thm:chiusura-cf}), quindi $\mathcal{L}$ \`e CF. Una grammatica che lo
+    genera mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to XY, \qquad X \to 000X \mid \varepsilon, \qquad Y \to 0Y1 \mid \varepsilon.
+    \end{equation*}
 \end{document}
