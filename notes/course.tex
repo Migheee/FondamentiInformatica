@@ -12651,6 +12651,82 @@ return 1
     \end{itemize}
     Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^{2n} 1 0^{n + m} \mid n, m \geq 0\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Scrivendo $0^{n + m} = 0^m 0^n$ si ha
+    \begin{equation*}
+        \mathcal{L} = \{0^{2n} 1 0^m 0^n \mid n, m \geq 0\}.
+    \end{equation*}
+    Ogni coppia $00$ a sinistra porta con s\'e uno $0$ a destra, mentre gli altri $m$
+    zeri sono liberi. Si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 00S0 \mid 1A, \qquad A \to \varepsilon \mid 0A.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: la stringa pi\`u corta
+    di $\mathcal{L}$ \`e $x = 1$, con $n = m = 0$, e $S \Rightarrow 1A \Rightarrow 1$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = 0^{2n} 1 0^m 0^n \in \mathcal{L}$ con $|x| = k + 1$, con $n$ e $m$ qualsiasi.
+    \begin{itemize}
+        \item Se $n \geq 1$, sia $x' = 0^{2(n - 1)} 1 0^m 0^{n - 1}$. Poich\'e
+            $n - 1 \in \mathbb{N}$ si ha $x' \in \mathcal{L}$, e $|x'| < |x|$. Per ipotesi
+            induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+            \begin{equation*}
+                S \Rightarrow 00S0 \overset{\mathcal{G}}{\Rightarrow}_* 00\, x'\, 0 = 0^{2n} 1 0^m 0^n = x.
+            \end{equation*}
+        \item Se $n = 0$ e $m \geq 1$, allora $x = 1 0^m$. Sia $x' = 1 0^{m - 1}$:
+            poich\'e $m - 1 \in \mathbb{N}$ si ha $x' \in \mathcal{L}$, e $|x'| < |x|$.
+            Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$. La derivazione di $x'$ termina con
+            $A \to \varepsilon$, l'unica produzione che elimina $A$, e $A$ sta sempre in
+            fondo, perch\'e $A \to 0A$ aggiunge lo $0$ alla sua sinistra:
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* 1 0^{m - 1} A \Rightarrow 1 0^{m - 1} = x'.
+            \end{equation*}
+            Al posto dell'ultimo passo si applica $A \to 0A$ e poi $A \to \varepsilon$:
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* 1 0^{m - 1} A \Rightarrow 1 0^{m - 1} 0A \Rightarrow 1 0^m = x.
+            \end{equation*}
+    \end{itemize}
+    Se $n = m = 0$, $x = 1$ \`e la base.
+
+    \textsc{Punto (b)}. Da $S$ si passa ad $A$, quindi serve prima sapere che cosa genera
+    $A$: se $A \overset{\mathcal{G}}{\Rightarrow}_k x$, allora $x = 0^m$ con $m \in \mathbb{N}$. Si procede per induzione
+    su $k$. Se $k = 1$, l'unica derivazione \`e $A \Rightarrow \varepsilon = 0^0$. Se la
+    derivazione \`e lunga $k + 1 > 1$, la prima produzione \`e per forza $A \to 0A$, quindi
+    $x = 0w$ con $A \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva $w = 0^m$, quindi $x = 0^{m + 1}$, con
+    $m + 1 = \operatorname{succ}(m) \in \mathbb{N}$.
+
+    Si dimostra ora la tesi per $S$, per induzione su $k$. \textsc{Base}: la derivazione
+    pi\`u corta ha lunghezza $k = 2$, ed \`e $S \Rightarrow 1A \Rightarrow 1$, con
+    $1 \in \mathcal{L}$ ($n = m = 0$).
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. La prima produzione \`e una delle due
+    seguenti.
+    \begin{itemize}
+        \item $S \to 00S0$: allora $x = 00w0$, con $w$ generabile in $k$ passi da $S$. Per
+            ipotesi induttiva $w = 0^{2n} 1 0^m 0^n \in \mathcal{L}$, quindi
+            \begin{equation*}
+                x = 00\, 0^{2n} 1 0^m 0^n\, 0 = 0^{2(n + 1)} 1 0^m 0^{n + 1},
+            \end{equation*}
+            con $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, e $x \in \mathcal{L}$.
+        \item $S \to 1A$: allora $x = 1w$, con $w$ generabile in $k$ passi da $A$.
+            L'ipotesi induttiva riguarda solo $S$, ma per quanto dimostrato su $A$ si ha
+            $w = 0^m$, quindi $x = 1 0^m \in \mathcal{L}$, con $n = 0$.
+    \end{itemize}
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
