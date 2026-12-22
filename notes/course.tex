@@ -12561,4 +12561,186 @@ return 1
     \end{equation*}
     e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}$. Quindi
     $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^m a^h \mid m \geq 0,\; n \geq h\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Ogni $a$ a destra ha bisogno di una compagna a sinistra, perch\'e
+    $n \geq h$; le $a$ a sinistra in pi\`u e le $b$ possono stare da sole. Si considera la
+    grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to aSa \mid B, \qquad B \to \varepsilon \mid aB \mid Bb.
+    \end{equation*}
+    In $B$ le $a$ vanno a sinistra e le $b$ a destra, quindi non si mescolano. Si
+    dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow B \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = a^n b^m a^h \in \mathcal{L}$ con $|x| = k + 1$.
+    \begin{itemize}
+        \item Se $h = 0$, con $n$ e $m$ qualsiasi, allora $x = a^n b^m$. Le lettere le
+            aggiunge $B$, quindi si modifica la fine della derivazione di $x'$: questa
+            termina per forza con $B \to \varepsilon$, l'unica produzione che elimina la
+            variabile, e $B$ sta tra le $a$ e le $b$, perch\'e $B \to aB$ aggiunge a
+            sinistra e $B \to Bb$ a destra. Un esponente qualsiasi pu\`o valere $0$,
+            quindi servono due sottocasi; se $n = m = 0$, $x = \varepsilon$ \`e la base.
+            \begin{itemize}
+                \item Se $n \geq 1$, sia $x' = a^{n - 1} b^m$. Poich\'e $h = 0$ e
+                    $n - 1 \geq 0$ si ha $x' \in \mathcal{L}$, e $|x'| < |x|$. Per ipotesi
+                    induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* a^{n - 1} B\, b^m \Rightarrow x'$. Applicando prima
+                    $B \to aB$ si ottiene
+                    \begin{equation*}
+                        S \overset{\mathcal{G}}{\Rightarrow}_* a^{n - 1} B\, b^m \Rightarrow a^{n - 1}\, aB\, b^m
+                        \Rightarrow a^n b^m = x.
+                    \end{equation*}
+                \item Se $n = 0$ e $m \geq 1$, sia $x' = b^{m - 1}$. Si ha
+                    $x' \in \mathcal{L}$ e $|x'| < |x|$. Per ipotesi induttiva
+                    $S \overset{\mathcal{G}}{\Rightarrow}_* B\, b^{m - 1} \Rightarrow x'$. Applicando prima $B \to Bb$ si
+                    ottiene
+                    \begin{equation*}
+                        S \overset{\mathcal{G}}{\Rightarrow}_* B\, b^{m - 1} \Rightarrow Bb\, b^{m - 1} \Rightarrow b^m = x.
+                    \end{equation*}
+            \end{itemize}
+        \item Se $n \geq 1$ e $h \geq 1$, con $m$ qualsiasi e $n \geq h$, sia
+            $x' = a^{n - 1} b^m a^{h - 1}$. Poich\'e $n - 1 \geq h - 1$ si ha
+            $x' \in \mathcal{L}$, e $|x'| < |x|$. Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$,
+            quindi
+            \begin{equation*}
+                S \Rightarrow aSa \overset{\mathcal{G}}{\Rightarrow}_* a x' a = a^n b^m a^h = x.
+            \end{equation*}
+    \end{itemize}
+
+    \textsc{Punto (b)}. Da $S$ si passa a $B$, quindi serve prima sapere che cosa genera
+    $B$. Poich\'e $B$ genera solo una parte di $\mathcal{L}$, serve la forma delle
+    stringhe e non solo l'appartenenza a $\mathcal{L}$: se $B \overset{\mathcal{G}}{\Rightarrow}_k x$, con
+    $x \in \{a, b\}^*$, allora $x = a^n b^m$ con $n, m \in \mathbb{N}$. Si procede per
+    induzione su $k$. Se $k = 1$, l'unica derivazione \`e
+    $B \Rightarrow \varepsilon = a^0 b^0$. Se la derivazione \`e lunga $k + 1 \geq 2$, la
+    prima produzione non pu\`o essere $B \to \varepsilon$, che la chiuderebbe subito, ed
+    \`e una delle altre due.
+    \begin{itemize}
+        \item $B \to Bb$: allora $x = wb$ con $B \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m$, quindi $x = a^n b^{m + 1}$.
+        \item $B \to aB$: allora $x = aw$ con $B \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m$, quindi $x = a^{n + 1} b^m$.
+    \end{itemize}
+
+    Si dimostra ora la tesi per $S$, per induzione su $k$. \textsc{Base}: la derivazione
+    pi\`u corta ha lunghezza $k = 2$, ed \`e
+    $S \Rightarrow B \Rightarrow \varepsilon \in \mathcal{L}$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{k + 1} x$. La prima produzione \`e una delle due seguenti.
+    \begin{itemize}
+        \item $S \to aSa$: allora $x = awa$ con $S \overset{\mathcal{G}}{\Rightarrow}_k w$. Per ipotesi induttiva
+            $w = a^n b^m a^h$ con $n \geq h$, quindi $x = a^{n + 1} b^m a^{h + 1}$ con
+            $n + 1 \geq h + 1$, e $x \in \mathcal{L}$.
+        \item $S \to B$: allora $B \overset{\mathcal{G}}{\Rightarrow}_k x$. L'ipotesi induttiva riguarda solo $S$, ma per
+            quanto dimostrato su $B$ si ha $x = a^n b^m$, quindi $x \in \mathcal{L}$, con
+            $h = 0$.
+    \end{itemize}
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
+    \begingroup
+    \renewcommand{\thechapter}{B}
+    \renewcommand{\theHchapter}{B}
+    \chapter{Schema per costruire una grammatica CF}
+    \label{app:schema-grammatiche}
+    Lo schema serve a costruire la grammatica di un linguaggio con le lettere in ordine
+    fisso e una condizione sugli esponenti, come
+    $\{a^n b^m c^h \mid n \leq m + h\}$. Non si applica ai linguaggi in cui le lettere si
+    mescolano, come le palindrome o $\{x \in \{0, 1\}^* \mid |x|_0 = |x|_1\}$.
+
+    \textsc{Pezzi}.
+    \begin{enumerate}[start=0]
+        \item \emph{Sistemare la condizione}: si toglie il meno, per esempio
+            $n - m \leq h$ diventa $n \leq m + h$. Se c'\`e un ``oppure'', come in
+            $n \neq m$, si fa una grammatica per ogni caso: $S \to S_1 \mid S_2$.
+        \item \emph{Stringa pi\`u corta} di $\mathcal{L}$: con $\leq$ e $\geq$ di solito
+            \`e $\varepsilon$, con $<$ e $>$ \`e una lettera del lato grande della
+            disuguaglianza.
+        \item \emph{Per ogni lettera}: se se ne aggiunge una sola, si resta in
+            $\mathcal{L}$? Se s\`i, la lettera pu\`o stare \emph{da sola}; se no, \`e
+            \emph{in coppia}, e la compagna \`e la lettera il cui esponente deve crescere
+            per compensare. In pratica, chi sta dal lato piccolo della disuguaglianza ha
+            bisogno di una compagna dal lato grande, e chi sta dal lato grande pu\`o stare
+            da solo. Con l'uguale nessuna lettera sta da sola.
+    \end{enumerate}
+
+    \textsc{Ordine}.
+    \begin{enumerate}[resume]
+        \item \emph{Coppie dentro o accanto}: si disegnano le coppie su una stringa di
+            esempio, e si usa una variabile per coppia. Se una coppia sta dentro l'altra,
+            quella esterna va in $S$ e si passa alla successiva con $S \to B$; se stanno
+            una accanto all'altra, le variabili si mettono in fila: $S \to XY$.
+        \item \emph{Coppia} $x \ldots y$: produzione $B \to xBy$.
+        \item \emph{Lettera da sola}: va nella stessa variabile e dallo stesso lato della
+            sua coppia. Se sta in pi\`u coppie va nell'ultima variabile; se non sta in
+            nessuna ha una variabile sua, nel punto in cui si trova.
+        \item \emph{Chiusura}: la stringa pi\`u corta va nell'ultima variabile. Se le
+            coppie stanno accanto, le altre variabili chiudono con $\varepsilon$.
+    \end{enumerate}
+
+    \textsc{Controllo}.
+    \begin{enumerate}[resume]
+        \item Si provano le stringhe con $0$, $1$ o $2$ copie di ogni lettera: quelle di
+            $\mathcal{L}$ devono essere generate, le altre no.
+    \end{enumerate}
+
+    \needspace{16\baselineskip}
+    \begin{esempio}
+        Per $\mathcal{L} = \{a^n b^m c^h \mid h \geq n + m\}$ lo schema d\`a:
+        \begin{center}
+            \begin{tabular}{c p{0.42\linewidth} l}
+                \toprule
+                Passo & Risposta & Produzione \\
+                \midrule
+                1 & $\varepsilon$ & \\
+                2 & $a$ con $c$, $b$ con $c$, $c$ da sola & \\
+                3 & $a \ldots c$ esterna, $b \ldots c$ interna & $S \to B$ \\
+                4 & & $S \to aSc$, $B \to bBc$ \\
+                5 & $c$ sta in entrambe le coppie: ultima variabile, a destra &
+                    $B \to Bc$ \\
+                6 & & $B \to \varepsilon$ \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+        La grammatica \`e quindi
+        \begin{equation*}
+            S \to aSc \mid B, \qquad B \to bBc \mid Bc \mid \varepsilon.
+        \end{equation*}
+        Con $h > n + m$ cambia solo la chiusura: $B \to c$ al posto di
+        $B \to \varepsilon$.
+    \end{esempio}
+
+    \textsc{Sottocasi nella prima inclusione}. In ogni caso si sceglie che cosa togliere
+    da $x$ per ottenere $x'$, e si confronta la condizione che si \emph{ha}, cio\`e quella
+    del caso, con quella che \emph{serve}:
+    \begin{enumerate}
+        \item le lettere da togliere ci sono sempre?
+        \item $x'$ resta sempre in $\mathcal{L}$?
+    \end{enumerate}
+    Se una delle due risposte \`e no, la parte che resta fuori \`e un sottocaso, da
+    trattare con un'altra produzione. Un esponente qualsiasi pu\`o valere $0$, quindi non
+    garantisce che ci sia una lettera da togliere:
+    \begin{equation*}
+        n \text{ qualsiasi} \not\implies n \geq 1.
+    \end{equation*}
+    Per esempio, in $\{a^n b^m a^h \mid m \geq 0,\; n \geq h\}$ il caso $h = 0$, con $n$ e
+    $m$ qualsiasi, contiene le stringhe $a^n b^m$. Per togliere una $a$ serve $n \geq 1$,
+    che non \`e garantito: resta fuori il sottocaso $n = 0$, in cui si toglie una $b$. Per
+    questo serve $m \geq 1$, e resta fuori $m = 0$, cio\`e $x = \varepsilon$, che \`e la
+    base.
+    \endgroup
 \end{document}
