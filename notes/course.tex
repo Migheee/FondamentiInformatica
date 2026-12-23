@@ -12804,6 +12804,36 @@ return 1
     \end{itemize}
     Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^n 1^n 0^{3m} \mid n, m \geq 0\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Gli esponenti $n$ e $m$ sono indipendenti, quindi $\mathcal{L}$
+    \`e la concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L} = \mathcal{L}_1 \cdot \mathcal{L}_2,
+        \qquad
+        \mathcal{L}_1 = \{0^n 1^n \mid n \in \mathbb{N}\},
+        \qquad
+        \mathcal{L}_2 = \{0^{3m} \mid m \in \mathbb{N}\}.
+    \end{equation*}
+    \begin{itemize}
+        \item $\mathcal{L}_1$ \`e CF: \`e generato dalla grammatica con produzioni
+            $S \to 0S1 \mid \varepsilon$, come dimostrato nella
+            Sezione~\ref{sec:dimostrare-cf}.
+        \item $\mathcal{L}_2$ \`e descritto dall'espressione regolare $(000)^*$, quindi \`e
+            regolare, e i linguaggi regolari sono anche CF.
+    \end{itemize}
+    I linguaggi CF sono chiusi rispetto alla concatenazione
+    (Teorema~\ref{thm:chiusura-cf}), quindi $\mathcal{L}$ \`e CF. Una grammatica che lo
+    genera mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to AB, \qquad A \to 0A1 \mid \varepsilon, \qquad B \to 000B \mid \varepsilon.
+    \end{equation*}
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
