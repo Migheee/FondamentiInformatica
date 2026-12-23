@@ -12834,6 +12834,67 @@ return 1
         S \to AB, \qquad A \to 0A1 \mid \varepsilon, \qquad B \to 000B \mid \varepsilon.
     \end{equation*}
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{1^{3n} 0^{2n} 0^9 \mid n \geq 0\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Il blocco $0^9$ non dipende da $n$, quindi $\mathcal{L}$ \`e la
+    concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L} = \mathcal{L}_1 \cdot \mathcal{L}_2,
+        \qquad
+        \mathcal{L}_1 = \{1^{3n} 0^{2n} \mid n \in \mathbb{N}\},
+        \qquad
+        \mathcal{L}_2 = \{0^9\}.
+    \end{equation*}
+    $\mathcal{L}_2$ \`e finito, quindi \`e regolare, e i linguaggi regolari sono anche CF.
+    Per $\mathcal{L}_1$ si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 111S00 \mid \varepsilon,
+    \end{equation*}
+    e si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_1$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}_1$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = 1^{3n} 0^{2n} \in \mathcal{L}_1$ con $|x| = k + 1$, quindi $n \geq 1$. Sia
+    \begin{equation*}
+        x' = 1^{3(n - 1)} 0^{2(n - 1)}.
+    \end{equation*}
+    Poich\'e $n \geq 1$ si ha $n - 1 \geq 0$, quindi $x' \in \mathcal{L}_1$, e
+    $|x'| < |x|$. Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow 111S00 \overset{\mathcal{G}}{\Rightarrow}_* 111\, x'\, 00 = 1^{3n} 0^{2n} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}_1$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e $k + 1 > 1$, la prima produzione
+    \`e per forza $S \to 111S00$, quindi $x = 111w00$, con $w$ generabile in $k$ passi da
+    $S$. Per ipotesi induttiva $w = 1^{3n} 0^{2n} \in \mathcal{L}_1$. Allora
+    \begin{equation*}
+        x = 111\, 1^{3n} 0^{2n}\, 00 = 1^{3(n + 1)} 0^{2(n + 1)},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_1$.
+
+    Quindi $\mathcal{L}_1$ \`e CF. I linguaggi CF sono chiusi rispetto alla
+    concatenazione (Teorema~\ref{thm:chiusura-cf}), quindi
+    $\mathcal{L} = \mathcal{L}_1 \cdot \mathcal{L}_2$ \`e CF. Una grammatica che lo genera
+    mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to X 0^9, \qquad X \to 111X00 \mid \varepsilon.
+    \end{equation*}
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
