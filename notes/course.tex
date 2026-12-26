@@ -12895,6 +12895,202 @@ return 1
         S \to X 0^9, \qquad X \to 111X00 \mid \varepsilon.
     \end{equation*}
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^3 c^{3n} \mid n \in \mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Ogni $a$ porta con s\'e tre $c$, e al centro c'\`e sempre $b^3$,
+    quindi si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to aSc^3 \mid b^3.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b, c\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: la stringa pi\`u corta di
+    $\mathcal{L}$ \`e $x = b^3$, con $n = 0$, e $S \Rightarrow b^3$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = a^n b^3 c^{3n} \in \mathcal{L}$ con $|x| = k + 1$ e $n \geq 1$. Sia
+    \begin{equation*}
+        x' = a^{n - 1} b^3 c^{3(n - 1)}.
+    \end{equation*}
+    Poich\'e $n \geq 1$ si ha $n - 1 \geq 0$, quindi $x' \in \mathcal{L}$, e $|x'| < |x|$.
+    Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow aSc^3 \overset{\mathcal{G}}{\Rightarrow}_* a\, x'\, c^3 = a\, a^{n - 1} b^3 c^{3(n - 1)}\, c^3
+        = a^n b^3 c^{3n} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow b^3$, e $b^3 \in \mathcal{L}$, con $n = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e $k + 1 > 1$, la prima produzione
+    \`e per forza $S \to aSc^3$, quindi $x = a w c^3$, con $w$ generabile in $k$ passi da
+    $S$. Per ipotesi induttiva $w = a^n b^3 c^{3n} \in \mathcal{L}$. Allora
+    \begin{equation*}
+        x = a\, a^n b^3 c^{3n}\, c^3 = a^{n + 1} b^3 c^{3(n + 1)},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}$. Quindi
+    $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e $\mathcal{L}$ \`e CF.
+
+    Nell'eserciziario la condizione \`e $n \in 3\mathbb{N}$: ponendo $n = 3i$ si ha
+    $\mathcal{L} = \{a^{3i} b^3 c^{9i} \mid i \in \mathbb{N}\}$, generato da
+    $S \to aaaSc^9 \mid b^3$, e la dimostrazione \`e la stessa.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{x \in \{0, 1\}^* \mid |x|_0 \geq |x|_1\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Come per $|x|_0 = |x|_1$, ogni $1$ ha bisogno di uno $0$, nei due
+    ordini possibili; in pi\`u uno $0$ pu\`o stare anche da solo. Si considera la
+    grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to S0S1S \mid S1S0S \mid S0S \mid \varepsilon.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$ e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia $x \in \mathcal{L}$ con
+    $|x| = k + 1$. Ogni produzione sostituisce una $S$ con una stringa che comincia e finisce
+    con $S$ e ha una $S$ tra due lettere consecutive. Le $S$ si sviluppano indipendentemente,
+    quindi si possono applicare le produzioni $S \to \varepsilon$ per ultime: prima di farlo,
+    la derivazione di una stringa $a_1 \cdots a_n$ passa da
+    \begin{equation*}
+        S\, a_1\, S\, a_2\, S \cdots S\, a_n\, S,
+    \end{equation*}
+    con una $S$ in ogni spazio. Si distinguono due casi.
+    \begin{itemize}
+        \item $|x|_1 = 0$. Allora $x = 0^{k+1}$. Sia $x' = 0^k$: $x' \in \mathcal{L}$ e
+            $|x'| = k$, quindi per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$. Alla $S$ in fondo si
+            applica $S \to S0S$, poi $S \to \varepsilon$ a tutte le $S$:
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* (S0)^k S \Rightarrow (S0)^k S0S \overset{\mathcal{G}}{\Rightarrow}_* 0^{k+1} = x.
+            \end{equation*}
+        \item $|x|_1 \geq 1$. Da $|x|_0 \geq |x|_1 \geq 1$, in $x$ ci sono sia $0$ sia $1$,
+            quindi c'\`e un punto in cui la lettera cambia: $x = u\,01\,v$ oppure
+            $x = u\,10\,v$. Sia $x = u\,01\,v$; con $10$ la dimostrazione \`e analoga, con
+            $S \to S1S0S$. Si toglie $01$ e si ottiene $x' = uv = a_1 \cdots a_n$, con
+            \begin{equation*}
+                |x'|_0 = |x|_0 - 1 \geq |x|_1 - 1 = |x'|_1,
+            \end{equation*}
+            quindi $x' \in \mathcal{L}$ e $|x'| < |x|$. Per ipotesi induttiva
+            $S \overset{\mathcal{G}}{\Rightarrow}_* x'$. Se $u = a_1 \cdots a_i$, la $S$ dopo $a_i$ sta tra $u$ e $v$:
+            a quella si applica $S \to S0S1S$, poi $S \to \varepsilon$ a tutte le $S$:
+            \begin{equation*}
+                S \overset{\mathcal{G}}{\Rightarrow}_* S\, a_1 \cdots a_i\, S\, a_{i+1} \cdots a_n\, S
+                \Rightarrow S\, a_1 \cdots a_i\, S0S1S\, a_{i+1} \cdots a_n\, S
+                \overset{\mathcal{G}}{\Rightarrow}_* u\,01\,v = x.
+            \end{equation*}
+            La produzione si applica in mezzo alla derivazione, e non come primo passo,
+            perch\'e $01$ sta in mezzo a $x$: come primo passo servirebbero $S \overset{\mathcal{G}}{\Rightarrow}_* u$ e
+            $S \overset{\mathcal{G}}{\Rightarrow}_* v$, cio\`e $u, v \in \mathcal{L}$, che non \`e detto.
+    \end{itemize}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}$ perch\'e
+    $|\varepsilon|_0 = |\varepsilon|_1 = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $S \overset{\mathcal{G}}{\Rightarrow}_{k + 1} x$. La derivazione contiene almeno due produzioni, quindi la prima
+    non pu\`o essere $S \to \varepsilon$.
+    \begin{itemize}
+        \item $S \to S0S1S$; con $S \to S1S0S$ la dimostrazione \`e analoga. Le tre $S$ si
+            sviluppano indipendentemente, quindi
+            \begin{equation*}
+                x = x_1\, 0\, x_2\, 1\, x_3,
+                \qquad\qquad
+                S \overset{\mathcal{G}}{\Rightarrow}_{k_i} x_i \quad \text{per } i = 1, 2, 3,
+            \end{equation*}
+            con $k_1 + k_2 + k_3 = k$. Ogni $k_i$ \`e al pi\`u $k$, e per ipotesi
+            induttiva $|x_i|_0 \geq |x_i|_1$. Allora
+            \begin{equation*}
+                |x|_0 = |x_1|_0 + |x_2|_0 + |x_3|_0 + 1 \geq |x_1|_1 + |x_2|_1 + |x_3|_1 + 1 = |x|_1.
+            \end{equation*}
+        \item $S \to S0S$. Allora $x = x_1\, 0\, x_2$, con
+            $S \overset{\mathcal{G}}{\Rightarrow}_{k_i} x_i$ e $k_1 + k_2 = k$. Per ipotesi induttiva
+            $|x_i|_0 \geq |x_i|_1$, quindi
+            \begin{equation*}
+                |x|_0 = |x_1|_0 + |x_2|_0 + 1 \geq |x_1|_1 + |x_2|_1 = |x|_1.
+            \end{equation*}
+    \end{itemize}
+    In tutti i casi $x \in \mathcal{L}$. Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}$, e
+    $\mathcal{L}$ \`e CF.
+
+    Al posto di $S \to S0S$ si potrebbe usare $S \to A$, con $A \to 0A \mid \varepsilon$,
+    ma tra gli $0$ generati da $A$ non c'\`e nessuna $S$, e nel punto (a) non si potrebbe
+    rimettere $01$ in mezzo a loro. Con $|x|_0 > |x|_1$, invece, una sola variabile non
+    basta: i pezzi dentro $S0S1S$ devono poter avere tanti $0$ quanti $1$, e serve una
+    seconda variabile, per esempio $S \to E0E \mid E0S$ con
+    $E \to E0E1E \mid E1E0E \mid \varepsilon$.
+
+    \esercizio
+    \textit{Si dimostri che, per ogni $m \in \mathbb{N}$, il linguaggio
+    \begin{equation*}
+        \mathcal{L}_m = \{b^{mn} c^{4n} \mid n \in \mathbb{N}\}, \qquad \Sigma = \{a, b, c\},
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Ogni volta che $n$ cresce di $1$ si aggiungono $m$ $b$ e quattro
+    $c$. L'esponente $m$ \`e fisso, mentre $n$ conta quante volte si applica la produzione,
+    quindi $n$ non pu\`o comparire nella grammatica. Si considera la grammatica
+    $\mathcal{G}$
+    \begin{equation*}
+        S \to b^m S c^4 \mid \varepsilon.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_m$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b, c\}^*$, allora $x \in \mathcal{L}_m$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$, con $n = 0$, e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = b^{mn} c^{4n} \in \mathcal{L}_m$ con $|x| = k + 1$. Poich\'e
+    $|x| = n(m + 4)$, se fosse $n = 0$ si avrebbe $|x| = 0$, quindi $n \geq 1$. Sia
+    \begin{equation*}
+        x' = b^{m(n - 1)} c^{4(n - 1)}.
+    \end{equation*}
+    Poich\'e $n - 1 \in \mathbb{N}$, si ha $x' \in \mathcal{L}_m$, e $|x'| < |x|$. Per
+    ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow b^m S c^4 \overset{\mathcal{G}}{\Rightarrow}_* b^m\, x'\, c^4
+        = b^m\, b^{m(n - 1)} c^{4(n - 1)}\, c^4 = b^{mn} c^{4n} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}_m$, con
+    $n = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e $k + 1 > 1$, la prima produzione
+    \`e per forza $S \to b^m S c^4$, quindi $x = b^m w c^4$, con $w$ generabile in $k$
+    passi da $S$. Per ipotesi induttiva $w \in \mathcal{L}_m$, cio\`e
+    $w = b^{mn} c^{4n}$. Allora
+    \begin{equation*}
+        x = b^m\, b^{mn} c^{4n}\, c^4 = b^{m(n + 1)} c^{4(n + 1)},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_m$.
+    Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}_m$, e $\mathcal{L}_m$ \`e CF.
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
