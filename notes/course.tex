@@ -13091,6 +13091,261 @@ return 1
     e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_m$.
     Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}_m$, e $\mathcal{L}_m$ \`e CF.
 
+    \esercizio
+    \textit{Si dimostri che, per ogni $m \in \mathbb{N}$, il linguaggio
+    \begin{equation*}
+        \mathcal{L}_m = \{1^{mn} 0^{2n} 0^{m^2} \mid n \in \mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Il blocco $0^{m^2}$ non dipende da $n$, quindi $\mathcal{L}_m$
+    \`e la concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m},
+        \qquad
+        \mathcal{L}_{1,m} = \{1^{mn} 0^{2n} \mid n \in \mathbb{N}\},
+        \qquad
+        \mathcal{L}_{2,m} = \{0^{m^2}\}.
+    \end{equation*}
+    Poich\'e $m$ \`e fisso, $\mathcal{L}_{2,m}$ contiene una sola stringa: \`e finito,
+    quindi \`e regolare, e i linguaggi regolari sono anche CF. Per $\mathcal{L}_{1,m}$,
+    ogni volta che $n$ cresce di $1$ si aggiungono $1^m$ e $00$, quindi si considera la
+    grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 1^m S 00 \mid \varepsilon,
+    \end{equation*}
+    e si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_{1,m}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}_{1,m}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$, con $n = 0$, e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = 1^{mn} 0^{2n} \in \mathcal{L}_{1,m}$ con $|x| = k + 1$. Se fosse $n = 0$ si
+    avrebbe $x = \varepsilon$, quindi $n \geq 1$. Sia
+    \begin{equation*}
+        x' = 1^{m(n - 1)} 0^{2(n - 1)}.
+    \end{equation*}
+    Poich\'e $n - 1 \in \mathbb{N}$, si ha $x' \in \mathcal{L}_{1,m}$, e $|x'| < |x|$.
+    Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow 1^m S 00 \overset{\mathcal{G}}{\Rightarrow}_* 1^m\, x'\, 00
+        = 1^m\, 1^{m(n - 1)} 0^{2(n - 1)}\, 00 = 1^{mn} 0^{2n} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}_{1,m}$, con
+    $n = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e $k + 1 > 1$, la prima produzione
+    \`e per forza $S \to 1^m S 00$, quindi $x = 1^m w 00$, con $w$ generabile in $k$
+    passi da $S$. Per ipotesi induttiva $w \in \mathcal{L}_{1,m}$, cio\`e
+    $w = 1^{mn} 0^{2n}$. Allora
+    \begin{equation*}
+        x = 1^m\, 1^{mn} 0^{2n}\, 00 = 1^{m(n + 1)} 0^{2(n + 1)},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_{1,m}$.
+
+    Quindi $\mathcal{L}_{1,m}$ \`e CF. I linguaggi CF sono chiusi rispetto alla
+    concatenazione (Teorema~\ref{thm:chiusura-cf}), quindi
+    $\mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m}$ \`e CF. Una grammatica che
+    lo genera mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to X 0^{m^2}, \qquad X \to 1^m X 00 \mid \varepsilon.
+    \end{equation*}
+
+    \esercizio
+    \textit{Si dimostri che, per ogni $m \in \mathbb{N}$, il linguaggio
+    \begin{equation*}
+        \mathcal{L}_m = \{a^n b^m c^{mn} \mid n \in m\mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Grammatica}. Poich\'e $n \in m\mathbb{N}$, si pone $n = mi$ con
+    $i \in \mathbb{N}$: allora $c^{mn} = c^{m^2 i}$ e
+    \begin{equation*}
+        \mathcal{L}_m = \{a^{mi} b^m c^{m^2 i} \mid i \in \mathbb{N}\}.
+    \end{equation*}
+    Ogni volta che $i$ cresce di $1$ si aggiungono $a^m$ a sinistra e $c^{m^2}$ a destra,
+    e al centro c'\`e sempre $b^m$, quindi si considera la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to a^m S c^{m^2} \mid b^m.
+    \end{equation*}
+    Si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_m$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{a, b, c\}^*$, allora $x \in \mathcal{L}_m$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: la stringa pi\`u corta di
+    $\mathcal{L}_m$ \`e $x = b^m$, con $i = 0$, e $S \Rightarrow b^m$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = a^{mi} b^m c^{m^2 i} \in \mathcal{L}_m$ con $|x| = k + 1$. Se fosse $i = 0$ si
+    avrebbe $x = b^m$, che \`e la base, quindi $i \geq 1$. Sia
+    \begin{equation*}
+        x' = a^{m(i - 1)} b^m c^{m^2 (i - 1)}.
+    \end{equation*}
+    Poich\'e $i - 1 \in \mathbb{N}$, si ha $x' \in \mathcal{L}_m$, e $|x'| < |x|$. Per
+    ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow a^m S c^{m^2} \overset{\mathcal{G}}{\Rightarrow}_* a^m\, x'\, c^{m^2}
+        = a^m\, a^{m(i - 1)} b^m c^{m^2 (i - 1)}\, c^{m^2} = a^{mi} b^m c^{m^2 i} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow b^m$, e $b^m \in \mathcal{L}_m$, con $i = 0$.
+
+    \textsc{Passo}: si suppone la tesi vera per le derivazioni di lunghezza al pi\`u $k$ e
+    sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e $k + 1 > 1$, la prima produzione
+    \`e per forza $S \to a^m S c^{m^2}$, quindi $x = a^m w c^{m^2}$, con $w$ generabile in
+    $k$ passi da $S$. Per ipotesi induttiva $w \in \mathcal{L}_m$, cio\`e
+    $w = a^{mi} b^m c^{m^2 i}$. Allora
+    \begin{equation*}
+        x = a^m\, a^{mi} b^m c^{m^2 i}\, c^{m^2} = a^{m(i + 1)} b^m c^{m^2 (i + 1)},
+    \end{equation*}
+    e $i + 1 = \operatorname{succ}(i) \in \mathbb{N}$, cio\`e $n = m(i + 1) \in m\mathbb{N}$,
+    quindi $x \in \mathcal{L}_m$. Quindi $\mathcal{L}(\mathcal{G}) = \mathcal{L}_m$, e
+    $\mathcal{L}_m$ \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che, per ogni $m \in \mathbb{N}$, il linguaggio
+    \begin{equation*}
+        \mathcal{L}_m = \{0^{nm} 1^{2n} 0^{3m} \mid n \in \mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Il blocco $0^{3m}$ non dipende da $n$, quindi $\mathcal{L}_m$
+    \`e la concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m},
+        \qquad
+        \mathcal{L}_{1,m} = \{0^{nm} 1^{2n} \mid n \in \mathbb{N}\},
+        \qquad
+        \mathcal{L}_{2,m} = \{0^{3m}\}.
+    \end{equation*}
+    Poich\'e $m$ \`e fisso, $\mathcal{L}_{2,m}$ contiene una sola stringa: \`e finito,
+    quindi \`e regolare, e i linguaggi regolari sono anche CF. Per $\mathcal{L}_{1,m}$,
+    ogni volta che $n$ cresce di $1$ si aggiungono $0^m$ e $11$, quindi si considera la
+    grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 0^m S 11 \mid \varepsilon,
+    \end{equation*}
+    e si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_{1,m}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}_{1,m}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$, con $n = 0$, e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = 0^{nm} 1^{2n} \in \mathcal{L}_{1,m}$ con $|x| = k + 1$. Se fosse $n = 0$ si
+    avrebbe $x = \varepsilon$, che \`e la base, quindi $n \geq 1$. Sia
+    \begin{equation*}
+        x' = 0^{(n - 1)m} 1^{2(n - 1)}.
+    \end{equation*}
+    Poich\'e $n - 1 \in \mathbb{N}$, si ha $x' \in \mathcal{L}_{1,m}$, e $|x'| < |x|$.
+    Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow 0^m S 11 \overset{\mathcal{G}}{\Rightarrow}_* 0^m\, x'\, 11
+        = 0^m\, 0^{(n - 1)m} 1^{2(n - 1)}\, 11 = 0^{nm} 1^{2n} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}_{1,m}$, con
+    $n = 0$.
+
+    \textsc{Passo}: si suppone che, per ogni $j \leq k$, se $S \overset{\mathcal{G}}{\Rightarrow}_j x$ allora
+    $x \in \mathcal{L}_{1,m}$, e sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e
+    $k + 1 > 1$, la prima produzione \`e per forza $S \to 0^m S 11$, quindi
+    $x = 0^m w 11$, con $w$ generabile in $k$ passi da $S$. Per ipotesi induttiva
+    $w \in \mathcal{L}_{1,m}$, cio\`e $w = 0^{nm} 1^{2n}$. Allora
+    \begin{equation*}
+        x = 0^m\, 0^{nm} 1^{2n}\, 11 = 0^{(n + 1)m} 1^{2(n + 1)},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_{1,m}$.
+
+    Quindi $\mathcal{L}_{1,m}$ \`e CF. I linguaggi CF sono chiusi rispetto alla
+    concatenazione (Teorema~\ref{thm:chiusura-cf}), quindi
+    $\mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m}$ \`e CF. Una grammatica che
+    lo genera mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to X 0^{3m}, \qquad X \to 0^m X 11 \mid \varepsilon.
+    \end{equation*}
+
+    \esercizio
+    \textit{Si dimostri che, per ogni $m \in \mathbb{N}$, il linguaggio
+    \begin{equation*}
+        \mathcal{L}_m = \{1^{n + m} 0^{nm^2} \mid n \in \mathbb{N}\}
+    \end{equation*}
+    \`e CF.}
+
+    \textsc{Svolgimento}. Si ha $1^{n + m} = 1^m 1^n$, e il blocco $1^m$ non dipende da
+    $n$, quindi $\mathcal{L}_m$ \`e la concatenazione di due linguaggi pi\`u semplici:
+    \begin{equation*}
+        \mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m},
+        \qquad
+        \mathcal{L}_{1,m} = \{1^m\},
+        \qquad
+        \mathcal{L}_{2,m} = \{1^n 0^{nm^2} \mid n \in \mathbb{N}\}.
+    \end{equation*}
+    Poich\'e $m$ \`e fisso, $\mathcal{L}_{1,m}$ contiene una sola stringa: \`e finito,
+    quindi \`e regolare, e i linguaggi regolari sono anche CF. Per $\mathcal{L}_{2,m}$,
+    ogni volta che $n$ cresce di $1$ si aggiungono un $1$ e $0^{m^2}$, quindi si considera
+    la grammatica $\mathcal{G}$
+    \begin{equation*}
+        S \to 1 S 0^{m^2} \mid \varepsilon,
+    \end{equation*}
+    e si dimostrano le due inclusioni:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+        \item se $x \in \mathcal{L}_{2,m}$, allora $S \overset{\mathcal{G}}{\Rightarrow}_* x$;
+        \item se $S \overset{\mathcal{G}}{\Rightarrow}_k x$, con $x \in \{0, 1\}^*$, allora $x \in \mathcal{L}_{2,m}$.
+    \end{enumerate}
+
+    \textsc{Punto (a)}, per induzione su $|x|$. \textsc{Base}: se $|x| = 0$, allora
+    $x = \varepsilon$, con $n = 0$, e $S \Rightarrow \varepsilon$.
+
+    \textsc{Passo}: si suppone la tesi vera per $|x| \leq k$ e sia
+    $x = 1^n 0^{nm^2} \in \mathcal{L}_{2,m}$ con $|x| = k + 1$. Se fosse $n = 0$ si
+    avrebbe $x = \varepsilon$, che \`e la base, quindi $n \geq 1$. Sia
+    \begin{equation*}
+        x' = 1^{n - 1} 0^{(n - 1)m^2}.
+    \end{equation*}
+    Poich\'e $n - 1 \in \mathbb{N}$, si ha $x' \in \mathcal{L}_{2,m}$, e $|x'| < |x|$.
+    Per ipotesi induttiva $S \overset{\mathcal{G}}{\Rightarrow}_* x'$, quindi
+    \begin{equation*}
+        S \Rightarrow 1 S 0^{m^2} \overset{\mathcal{G}}{\Rightarrow}_* 1\, x'\, 0^{m^2}
+        = 1\, 1^{n - 1} 0^{(n - 1)m^2}\, 0^{m^2} = 1^n 0^{nm^2} = x.
+    \end{equation*}
+
+    \textsc{Punto (b)}, per induzione su $k$. \textsc{Base}: se $k = 1$, l'unica
+    derivazione \`e $S \Rightarrow \varepsilon$, ed $\varepsilon \in \mathcal{L}_{2,m}$, con
+    $n = 0$.
+
+    \textsc{Passo}: si suppone che, per ogni $j \leq k$, se $S \overset{\mathcal{G}}{\Rightarrow}_j x$ allora
+    $x \in \mathcal{L}_{2,m}$, e sia $x$ generabile in $k + 1$ passi da $S$. Poich\'e
+    $k + 1 > 1$, la prima produzione \`e per forza $S \to 1 S 0^{m^2}$, quindi
+    $x = 1 w 0^{m^2}$, con $w$ generabile in $k$ passi da $S$. Per ipotesi induttiva
+    $w \in \mathcal{L}_{2,m}$, cio\`e $w = 1^n 0^{nm^2}$. Allora
+    \begin{equation*}
+        x = 1\, 1^n 0^{nm^2}\, 0^{m^2} = 1^{n + 1} 0^{(n + 1)m^2},
+    \end{equation*}
+    e $n + 1 = \operatorname{succ}(n) \in \mathbb{N}$, quindi $x \in \mathcal{L}_{2,m}$.
+
+    Quindi $\mathcal{L}_{2,m}$ \`e CF. I linguaggi CF sono chiusi rispetto alla
+    concatenazione (Teorema~\ref{thm:chiusura-cf}), quindi
+    $\mathcal{L}_m = \mathcal{L}_{1,m} \cdot \mathcal{L}_{2,m}$ \`e CF. Una grammatica che
+    lo genera mette in fila le grammatiche dei due linguaggi:
+    \begin{equation*}
+        S \to 1^m X, \qquad X \to 1 X 0^{m^2} \mid \varepsilon.
+    \end{equation*}
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
