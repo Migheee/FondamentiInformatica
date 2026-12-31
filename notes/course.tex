@@ -13810,6 +13810,73 @@ return 1
     \end{enumerate}
     In tutti i casi $z_2 \notin \mathcal{L}$, quindi $\mathcal{L}$ non \`e CF.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^n 1^m 0^h \mid n < m < h\}
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $0^p 1^q 0^r$, con $p, q, r \in \mathbb{N}$ e $p < q < r$, cio\`e
+    \begin{equation*}
+        \exists h_1, h_2 \geq 1.\; (q = p + h_1 \land r = q + h_2).
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = 0^k 1^{k + 1} 0^{k + 2} \in \mathcal{L}, \qquad |z| = 3k + 3 \geq k,
+    \end{equation*}
+    in cui entrambe le disuguaglianze valgono con $h_1 = h_2 = 1$, il minimo possibile.
+    Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e $|vx| > 0$ si considerano
+    tutte le posizioni possibili di $v$ e $x$.
+
+    Se $v$ o $x$ contiene sia $0$ sia $1$, con $i = 2$ la stringa $z_2$ non \`e pi\`u
+    della forma $0^* 1^* 0^*$, quindi $z_2 \notin \mathcal{L}$. Altrimenti $v$ e $x$
+    contengono una lettera sola ciascuna. Non possono stare una nel primo blocco di $0$ e
+    l'altra nell'ultimo: $vwx$ conterrebbe tutto $1^{k + 1}$, e sarebbe
+    $|vwx| \geq k + 3 > k$. Restano cinque casi.
+    \begin{enumerate}
+        \item \textsc{$v$ e $x$ in $0^k$}: si sceglie $i = 2$, e
+            $z_2 = 0^{k + |vx|} 1^{k + 1} 0^{k + 2}$. Se $z_2 \in \mathcal{L}$, esiste
+            $h_1 \geq 1$ con $k + |vx| + h_1 = k + 1$, quindi $|vx| = 1 - h_1 \leq 0$, in
+            contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $0^k$ e $x$ in $1^{k + 1}$}: si sceglie $i = 2$, e
+            $z_2 = 0^{k + |v|} 1^{k + 1 + |x|} 0^{k + 2}$.
+            \begin{itemize}
+                \item Se $|x| = 0$, allora $|v| > 0$. Se $z_2 \in \mathcal{L}$, esiste
+                    $h_1 \geq 1$ con $k + |v| + h_1 = k + 1$, quindi $|v| = 1 - h_1 \leq 0$,
+                    in contraddizione con $|v| > 0$.
+                \item Se $|x| > 0$ e $z_2 \in \mathcal{L}$, esiste $h_2 \geq 1$ con
+                    $k + 1 + |x| + h_2 = k + 2$, quindi $|x| = 1 - h_2 \leq 0$, in
+                    contraddizione con $|x| > 0$.
+            \end{itemize}
+        \item \textsc{$v$ e $x$ in $1^{k + 1}$}: si sceglie $i = 2$, e
+            $z_2 = 0^k 1^{k + 1 + |vx|} 0^{k + 2}$. Se $z_2 \in \mathcal{L}$, esiste
+            $h_2 \geq 1$ con $k + 1 + |vx| + h_2 = k + 2$, quindi $|vx| = 1 - h_2 \leq 0$,
+            in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $1^{k + 1}$ e $x$ in $0^{k + 2}$}: con $i = 2$ crescerebbero
+            sia $m$ sia $h$, e $z_2$ potrebbe restare in $\mathcal{L}$, per esempio se
+            $|v| = |x|$. Si sceglie quindi $i = 0$, e
+            $z_0 = 0^k 1^{k + 1 - |v|} 0^{k + 2 - |x|}$.
+            \begin{itemize}
+                \item Se $|v| > 0$ e $z_0 \in \mathcal{L}$, esiste $h_1 \geq 1$ con
+                    $k + h_1 = k + 1 - |v|$, quindi $h_1 = 1 - |v| \leq 0$, in
+                    contraddizione con $h_1 \geq 1$.
+                \item Se $|v| = 0$, allora $|x| > 0$. Se $z_0 \in \mathcal{L}$, esiste
+                    $h_2 \geq 1$ con $(k + 1) + h_2 = k + 2 - |x|$, quindi
+                    $h_2 = 1 - |x| \leq 0$, in contraddizione con $h_2 \geq 1$.
+            \end{itemize}
+        \item \textsc{$v$ e $x$ in $0^{k + 2}$}: con $i = 2$ crescerebbe solo $h$, e
+            $z_2$ resterebbe in $\mathcal{L}$. Si sceglie quindi $i = 0$, e
+            $z_0 = 0^k 1^{k + 1} 0^{k + 2 - |vx|}$. Se $z_0 \in \mathcal{L}$, esiste
+            $h_2 \geq 1$ con $k + 1 + h_2 = k + 2 - |vx|$, quindi
+            $h_2 = 1 - |vx| \leq 0$, in contraddizione con $h_2 \geq 1$.
+    \end{enumerate}
+    In tutti i casi esiste un $i$ con $z_i \notin \mathcal{L}$, quindi $\mathcal{L}$ non
+    \`e CF. Nei casi 4 e 5 serve $i = 0$: $v$ e $x$ stanno nei blocchi che devono essere
+    pi\`u lunghi di quelli che li precedono, e allungarli pu\`o lasciare vere le
+    disuguaglianze, mentre accorciarli le rompe.
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
