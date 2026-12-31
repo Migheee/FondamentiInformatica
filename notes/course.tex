@@ -13529,6 +13529,287 @@ return 1
     Con $i = 0$ o $i = 2$ si otterrebbe $p - |vx|$ o $p + |vx|$, che potrebbero essere
     primi: per questo serve un $i$ che faccia raccogliere $p$.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^m 1 0^n 1 0^{mn} \mid m, n \in \mathbb{N}\}
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $0^a 1 0^d 1 0^e$, con $a, d, e \in \mathbb{N}$ e $e = a \cdot d$. Fissato
+    $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = 0^k 1 0^k 1 0^{k^2} \in \mathcal{L}, \qquad |z| = k^2 + 2k + 2 \geq k.
+    \end{equation*}
+    Si pu\`o supporre $k > 0$: con $k = 0$ non esiste nessuna suddivisione con
+    $|vwx| \leq 0$ e $|vx| > 0$. Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e
+    $|vx| > 0$ si sceglie $i = 2$, e si considerano tutte le posizioni possibili di $v$ e
+    $x$.
+
+    Se $v$ o $x$ contiene un $1$, $z_2 = uv^2wx^2y$ ha pi\`u di due $1$, quindi
+    $z_2 \notin \mathcal{L}$. Altrimenti $v$ e $x$ sono fatte di soli $0$. Non possono
+    stare una nel primo blocco e l'altra nel terzo: $vwx$ conterrebbe tutto il blocco
+    centrale $0^k$ e i due $1$, e sarebbe $|vwx| \geq k + 2 > k$. Restano cinque casi.
+    \begin{enumerate}
+        \item \textsc{$v$ e $x$ nel primo blocco}:
+            $z_2 = 0^{k + |vx|} 1 0^k 1 0^{k^2}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff (k + |vx|) \cdot k = k^2 \iff k|vx| = 0
+                \iff |vx| = 0,
+            \end{equation*}
+            perch\'e $k > 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ nel primo blocco e $x$ nel secondo}:
+            $z_2 = 0^{k + |v|} 1 0^{k + |x|} 1 0^{k^2}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff (k + |v|)(k + |x|) = k^2
+                \iff k|vx| + |v||x| = 0.
+            \end{equation*}
+            I due addendi sono $\geq 0$, quindi $k|vx| = 0$, e poich\'e $k > 0$ si ha
+            $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ e $x$ nel secondo blocco}:
+            $z_2 = 0^k 1 0^{k + |vx|} 1 0^{k^2}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff k(k + |vx|) = k^2 \iff k|vx| = 0
+                \iff |vx| = 0,
+            \end{equation*}
+            perch\'e $k > 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ nel secondo blocco e $x$ nel terzo}:
+            $z_2 = 0^k 1 0^{k + |v|} 1 0^{k^2 + |x|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff k(k + |v|) = k^2 + |x| \iff k|v| = |x|.
+            \end{equation*}
+            \begin{itemize}
+                \item Se $|v| = 0$, allora $|x| = 0$, quindi $|vx| = 0$, in
+                    contraddizione con $|vx| > 0$.
+                \item Se $|v| \geq 1$, allora $|x| = k|v| \geq k$, quindi
+                    $|vx| = |v| + |x| \geq k + 1 > k$. Ma $|vx| \leq |vwx| \leq k$:
+                    contraddizione.
+            \end{itemize}
+        \item \textsc{$v$ e $x$ nel terzo blocco}:
+            $z_2 = 0^k 1 0^k 1 0^{k^2 + |vx|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff k^2 + |vx| = k \cdot k \iff |vx| = 0,
+            \end{equation*}
+            in contraddizione con $|vx| > 0$.
+    \end{enumerate}
+    In tutti i casi $z_2 \notin \mathcal{L}$, quindi $\mathcal{L}$ non \`e CF.
+
+    \esercizio
+    \textit{Sia $\Sigma = \{0, 1\}$ e, per ogni $i \in \mathbb{N}$, sia
+    \begin{equation*}
+        Z(i) = \{w \in \Sigma^* \mid \text{il simbolo $i$-esimo di $w$, a partire da
+        sinistra, \`e uno $0$}\}.
+    \end{equation*}
+    Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \bigcup_{i \text{ quadrato perfetto}} Z(i)
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Indicando con $x[j]$ il simbolo di $x$ in posizione $j$, a
+    partire da $1$, una stringa $x$ sta in $\mathcal{L}$ se
+    \begin{equation*}
+        \exists l > 0.\; x[l^2] = 0.
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = 1^{(k + 1)^2 - 1} 0, \qquad |z| = (k + 1)^2 \geq k.
+    \end{equation*}
+    L'unico $0$ di $z$ sta in posizione $(k + 1)^2$, che \`e un quadrato con
+    $l = k + 1 > 0$, quindi $z \in \mathcal{L}$. Non si usa $1^{k^2 - 1} 0$, perch\'e con
+    $k = 0$ l'esponente varrebbe $-1$, e la stringa non sarebbe definita per ogni $k$.
+
+    Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e $|vx| > 0$ ci sono due casi.
+    \begin{itemize}
+        \item \textsc{$v$ o $x$ contiene lo $0$}: si sceglie $i = 0$. La stringa
+            $z_0 = uwy$ non contiene nessuno $0$, quindi $z_0 \notin \mathcal{L}$.
+        \item \textsc{$v$ e $x$ fatte di soli $1$}: si sceglie $i = 2$, e
+            \begin{equation*}
+                z_2 = 1^{(k + 1)^2 - 1 + |vx|} 0.
+            \end{equation*}
+            L'unico $0$ di $z_2$ \`e l'ultimo simbolo, in posizione
+            $(k + 1)^2 + |vx|$, quindi
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h > 0.\; (k + 1)^2 + |vx| = h^2.
+            \end{equation*}
+            Poich\'e $|vx| > 0$, si ha $h^2 > (k + 1)^2$, e la funzione $f(x) = x^2$ \`e
+            strettamente crescente su $\mathbb{N}$, quindi $h > k + 1$, cio\`e
+            $h = k + 1 + m$ con $m \in \mathbb{N}$, $m \geq 1$. Sostituendo,
+            \begin{equation*}
+                k^2 + 2k + 1 + |vx| = (k + 1 + m)^2 = k^2 + 2k + 1 + m^2 + 2km + 2m,
+            \end{equation*}
+            quindi, poich\'e $m \geq 1$,
+            \begin{equation*}
+                |vx| = m^2 + 2km + 2m \geq 1 + 2k + 2 = 2k + 3 > k.
+            \end{equation*}
+            Ma $|vx| \leq |vwx| \leq k$: contraddizione.
+    \end{itemize}
+    In tutti i casi esiste un $i$ con $z_i \notin \mathcal{L}$, quindi $\mathcal{L}$ non
+    \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^{2n} c^{3n} \mid n \in \mathbb{N}\}
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $a^l b^o c^p$, con $l, o, p \in \mathbb{N}$, $o = 2l$ e $p = 3l$. Fissato
+    $k \in \mathbb{N}$ arbitrario, si sceglie
+    \begin{equation*}
+        z = a^k b^{2k} c^{3k} \in \mathcal{L}, \qquad |z| = 6k \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e $|vx| > 0$ si sceglie $i = 2$,
+    e si considerano tutte le posizioni possibili di $v$ e $x$.
+
+    Se $v$ o $x$ contiene due lettere diverse, per esempio $v = a^r b^s$ con
+    $r, s \geq 1$, allora $v^2 = a^r b^s a^r b^s$ contiene una $a$ dopo una $b$. Nelle
+    stringhe di $\mathcal{L}$ le lettere sono in ordine, quindi $z_2 \notin \mathcal{L}$;
+    lo stesso vale al confine tra $b$ e $c$. Altrimenti $v$ e $x$ contengono una lettera
+    sola ciascuna. Non possono stare una in $a^k$ e l'altra in $c^{3k}$: $vwx$
+    conterrebbe tutto $b^{2k}$, e sarebbe $|vwx| \geq 2k + 2 > k$. Restano cinque casi.
+    \begin{enumerate}
+        \item \textsc{$v$ e $x$ in $a^k$}: $z_2 = a^{k + |vx|} b^{2k} c^{3k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff
+                \begin{cases}
+                    2k = 2(k + |vx|), \\
+                    3k = 3(k + |vx|).
+                \end{cases}
+            \end{equation*}
+            La prima equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $a^k$ e $x$ in $b^{2k}$}:
+            $z_2 = a^{k + |v|} b^{2k + |x|} c^{3k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff
+                \begin{cases}
+                    2k + |x| = 2(k + |v|), \\
+                    3k = 3(k + |v|).
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|v| = 0$, e allora la prima d\`a
+            $|x| = 2|v| = 0$. Quindi $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ e $x$ in $b^{2k}$}: $z_2 = a^k b^{2k + |vx|} c^{3k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff
+                \begin{cases}
+                    2k + |vx| = 2k, \\
+                    3k = 3k.
+                \end{cases}
+            \end{equation*}
+            La prima equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $b^{2k}$ e $x$ in $c^{3k}$}:
+            $z_2 = a^k b^{2k + |v|} c^{3k + |x|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff
+                \begin{cases}
+                    2k + |v| = 2k, \\
+                    3k + |x| = 3k.
+                \end{cases}
+            \end{equation*}
+            Quindi $|v| = |x| = 0$, cio\`e $|vx| = 0$, in contraddizione con
+            $|vx| > 0$.
+        \item \textsc{$v$ e $x$ in $c^{3k}$}: $z_2 = a^k b^{2k} c^{3k + |vx|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff
+                \begin{cases}
+                    2k = 2k, \\
+                    3k + |vx| = 3k.
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+    \end{enumerate}
+    In tutti i casi $z_2 \notin \mathcal{L}$, quindi $\mathcal{L}$ non \`e CF.
+
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{a^n b^m c^{n + m} \mid n \in m\mathbb{N},\ m \in \mathbb{N}\}
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $a^d b^p c^e$, con $d, p, e \in \mathbb{N}$ e
+    \begin{equation*}
+        \exists h \in \mathbb{N}.\; (d = h \cdot p \land e = d + p).
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, si sceglie $m = k$ e $n = k = 1 \cdot m$, cio\`e
+    \begin{equation*}
+        z = a^k b^k c^{2k} \in \mathcal{L}, \qquad |z| = 4k \geq k.
+    \end{equation*}
+    Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e $|vx| > 0$ si sceglie $i = 2$,
+    e si considerano tutte le posizioni possibili di $v$ e $x$.
+
+    Se $v$ o $x$ contiene due lettere diverse, in $z_2$ compare una lettera fuori ordine,
+    per esempio una $a$ dopo una $b$, quindi $z_2 \notin \mathcal{L}$. Altrimenti $v$ e
+    $x$ contengono una lettera sola ciascuna. Non possono stare una in $a^k$ e l'altra in
+    $c^{2k}$: $vwx$ conterrebbe tutto $b^k$, e sarebbe $|vwx| \geq k + 2 > k$. Restano
+    cinque casi.
+    \begin{enumerate}
+        \item \textsc{$v$ e $x$ in $a^k$}: $z_2 = a^{k + |vx|} b^k c^{2k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h \in \mathbb{N}.\;
+                \begin{cases}
+                    k + |vx| = h \cdot k, \\
+                    2k = (k + |vx|) + k.
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $a^k$ e $x$ in $b^k$}:
+            $z_2 = a^{k + |v|} b^{k + |x|} c^{2k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h \in \mathbb{N}.\;
+                \begin{cases}
+                    k + |v| = h (k + |x|), \\
+                    2k = (k + |v|) + (k + |x|).
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ e $x$ in $b^k$}: $z_2 = a^k b^{k + |vx|} c^{2k}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h \in \mathbb{N}.\;
+                \begin{cases}
+                    k = h (k + |vx|), \\
+                    2k = k + (k + |vx|).
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ in $b^k$ e $x$ in $c^{2k}$}:
+            $z_2 = a^k b^{k + |v|} c^{2k + |x|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h \in \mathbb{N}.\;
+                \begin{cases}
+                    k = h (k + |v|), \\
+                    2k + |x| = k + (k + |v|).
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|v| = |x|$: il numero di $c$ torna, e serve la
+            condizione $n \in m\mathbb{N}$. La prima d\`a $k = hk + h|v|$, cio\`e
+            \begin{equation*}
+                k(1 - h) = h|v|.
+            \end{equation*}
+            \begin{itemize}
+                \item Se $h = 0$, allora $k = 0$: ma con $k = 0$ non esiste nessuna
+                    suddivisione con $|vwx| \leq 0$ e $|vx| > 0$.
+                \item Se $h \geq 1$, allora $k(1 - h) \leq 0$, quindi $h|v| \leq 0$, e
+                    poich\'e $h > 0$ si ha $|v| \leq 0$. Da $|v| = |x|$ segue
+                    $|vx| = 2|v| \leq 0$, cio\`e $|vx| = 0$, in contraddizione con
+                    $|vx| > 0$.
+            \end{itemize}
+        \item \textsc{$v$ e $x$ in $c^{2k}$}: $z_2 = a^k b^k c^{2k + |vx|}$, e
+            \begin{equation*}
+                z_2 \in \mathcal{L} \iff \exists h \in \mathbb{N}.\;
+                \begin{cases}
+                    k = h \cdot k, \\
+                    2k + |vx| = k + k.
+                \end{cases}
+            \end{equation*}
+            La seconda equazione d\`a $|vx| = 0$, in contraddizione con $|vx| > 0$.
+    \end{enumerate}
+    In tutti i casi $z_2 \notin \mathcal{L}$, quindi $\mathcal{L}$ non \`e CF.
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
