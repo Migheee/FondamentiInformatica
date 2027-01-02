@@ -13877,6 +13877,88 @@ return 1
     pi\`u lunghi di quelli che li precedono, e allungarli pu\`o lasciare vere le
     disuguaglianze, mentre accorciarli le rompe.
 
+    \esercizio
+    \textit{Si dimostri che il linguaggio
+    \begin{equation*}
+        \mathcal{L} = \{0^{nm} 1 0^{mp} 1 0^{np} \mid n, m, p \in \mathbb{N} \text{ primi},\
+        n < m < p\}
+    \end{equation*}
+    non \`e CF.}
+
+    \textsc{Svolgimento}. Una stringa sta in $\mathcal{L}$ se \`e della forma
+    $0^d 1 0^e 1 0^f$, con $d, e, f \in \mathbb{N}$, ed esistono tre primi
+    $h_1 < h_2 < h_3$ con
+    \begin{equation*}
+        d = h_1 h_2, \qquad e = h_2 h_3, \qquad f = h_1 h_3.
+    \end{equation*}
+    Fissato $k \in \mathbb{N}$ arbitrario, siano $k_1 < k_2 < k_3$ i primi tre numeri
+    primi maggiori di $k$, e si sceglie
+    \begin{equation*}
+        z = 0^{k_1 k_2} 1 0^{k_2 k_3} 1 0^{k_1 k_3} \in \mathcal{L}, \qquad
+        |z| = k_1 k_2 + k_2 k_3 + k_1 k_3 + 2 \geq k.
+    \end{equation*}
+    Nei conti si usa l'unicit\`a della fattorizzazione in primi: se $p_1 p_2 = q_1 q_2$,
+    con $p_1 < p_2$ e $q_1 < q_2$ primi, allora $p_1 = q_1$ e $p_2 = q_2$.
+
+    Per ogni suddivisione $z = uvwxy$ con $|vwx| \leq k$ e $|vx| > 0$ si sceglie $i = 2$.
+    Se $v$ o $x$ contiene un $1$, $z_2$ ha pi\`u di due $1$, quindi
+    $z_2 \notin \mathcal{L}$. Altrimenti $v$ e $x$ sono fatte di soli $0$. Non possono
+    stare una nel primo blocco e l'altra nel terzo: $vwx$ conterrebbe tutto il blocco
+    centrale $0^{k_2 k_3}$ e i due $1$, e sarebbe $|vwx| \geq k_2 k_3 + 2 > k$. Restano
+    cinque casi, in cui $z_2 \in \mathcal{L}$ richiede tre primi $h_1 < h_2 < h_3$ che
+    soddisfino le tre equazioni.
+    \begin{enumerate}
+        \item \textsc{$v$ e $x$ nel primo blocco}:
+            $z_2 = 0^{k_1 k_2 + |vx|} 1 0^{k_2 k_3} 1 0^{k_1 k_3}$, e
+            \begin{equation*}
+                \begin{cases}
+                    k_1 k_2 + |vx| = h_1 h_2, \\
+                    k_2 k_3 = h_2 h_3, \\
+                    k_1 k_3 = h_1 h_3.
+                \end{cases}
+            \end{equation*}
+            Dalla seconda equazione $h_2 = k_2$ e $h_3 = k_3$, dalla terza $h_1 = k_1$.
+            La prima d\`a allora $|vx| = 0$, in contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ nel primo blocco e $x$ nel secondo}:
+            $z_2 = 0^{k_1 k_2 + |v|} 1 0^{k_2 k_3 + |x|} 1 0^{k_1 k_3}$, e
+            \begin{equation*}
+                \begin{cases}
+                    k_1 k_2 + |v| = h_1 h_2, \\
+                    k_2 k_3 + |x| = h_2 h_3, \\
+                    k_1 k_3 = h_1 h_3.
+                \end{cases}
+            \end{equation*}
+            Dalla terza equazione $h_1 = k_1$ e $h_3 = k_3$. Le prime due diventano
+            $k_1 k_2 + |v| = k_1 h_2$ e $k_2 k_3 + |x| = h_2 k_3$, cio\`e
+            \begin{equation*}
+                |v| = k_1 (h_2 - k_2), \qquad |x| = k_3 (h_2 - k_2).
+            \end{equation*}
+            Poich\'e $|v| \geq 0$ e $k_1 > 0$, si ha $h_2 - k_2 \geq 0$.
+            \begin{itemize}
+                \item Se $h_2 = k_2$, allora $|v| = |x| = 0$, quindi $|vx| = 0$, in
+                    contraddizione con $|vx| > 0$.
+                \item Se $h_2 - k_2 \geq 1$, allora
+                    $|vwx| \geq |vx| = |v| + |x| \geq k_1 + k_3 > k$: contraddizione.
+            \end{itemize}
+        \item \textsc{$v$ e $x$ nel secondo blocco}: come nel caso 1. Da
+            $k_1 k_2 = h_1 h_2$ e $k_1 k_3 = h_1 h_3$ si ha $h_1 = k_1$, $h_2 = k_2$ e
+            $h_3 = k_3$, quindi $k_2 k_3 + |vx| = k_2 k_3$, cio\`e $|vx| = 0$, in
+            contraddizione con $|vx| > 0$.
+        \item \textsc{$v$ nel secondo blocco e $x$ nel terzo}: come nel caso 2. Da
+            $k_1 k_2 = h_1 h_2$ si ha $h_1 = k_1$ e $h_2 = k_2$, quindi
+            \begin{equation*}
+                |v| = k_2 (h_3 - k_3), \qquad |x| = k_1 (h_3 - k_3).
+            \end{equation*}
+            Se $h_3 = k_3$, allora $|vx| = 0$; se $h_3 - k_3 \geq 1$, allora
+            $|vx| \geq k_1 + k_2 > k \geq |vwx|$. In entrambi i casi si ha una
+            contraddizione.
+        \item \textsc{$v$ e $x$ nel terzo blocco}: come nel caso 1. Da
+            $k_1 k_2 = h_1 h_2$ e $k_2 k_3 = h_2 h_3$ si ha $h_1 = k_1$, $h_2 = k_2$ e
+            $h_3 = k_3$, quindi $k_1 k_3 + |vx| = k_1 k_3$, cio\`e $|vx| = 0$, in
+            contraddizione con $|vx| > 0$.
+    \end{enumerate}
+    In tutti i casi $z_2 \notin \mathcal{L}$, quindi $\mathcal{L}$ non \`e CF.
+
     % Appendice in fondo: numerata con la lettera B, dopo l'Appendice A
     \begingroup
     \renewcommand{\thechapter}{B}
